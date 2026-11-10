@@ -580,114 +580,11 @@ Hotspot export and KS still expect `plt_long`. To avoid the heavy pivot here, we
 # Generate or load plt_long
 rds_path <- file.path(data_dir(), "processed", paste0("plt_long", params$output_suffix, ".rds"))
 
-need_build <- TRUE
-if (file.exists(rds_path) && !isTRUE(params$force_export)) {
-  message("Loading cached plt_long from: ", rds_path)
-  plt_long <- readRDS(rds_path)
-  # Check if we have the ratio services. If not, force rebuild.
-  if ("N_Ret_Ratio" %in% unique(plt_long$service)) {
-    need_build <- FALSE
-  } else {
-    message("Cached plt_long is missing ratio services. Rebuilding...")
-  }
+# plt_long.rds is written by the targets pipeline (write_plt_long() in R/pipeline_hotspots.R).
+if (!file.exists(rds_path)) {
+  stop("plt_long.rds not found; it is built by the targets pipeline: run targets::tar_make() from the repo root")
 }
-
-if (need_build) {
-  # Generate plt_long directly from sf_f to ensure freshness and consistency
-  # This replaces the need to run scratch/pivot_long.R separately.
-
-# 1. Ensure source data (sf_f) is available
-if (!exists("sf_f")) {
-  gpkg <- file.path(data_dir(), "processed", params$input_gpkg)
-  if (!file.exists(gpkg)) {
-    stop("Canonical change file not found: ", gpkg)
-  }
-  message("Loading canonical change data for pivoting...")
-  sf_f <- sf::st_read(gpkg, quiet = TRUE)
-
-  sf_f <- sf::st_drop_geometry(sf_f)
-  if ("orig_fid" %in% names(sf_f)) sf_f <- dplyr::rename(sf_f, fid = orig_fid)
-  if ("grid_fid" %in% names(sf_f) && !"fid" %in% names(sf_f)) sf_f <- dplyr::rename(sf_f, fid = grid_fid)
-  if (!"fid" %in% names(sf_f)) stop("Fatal Error: sf_f is missing a stable identifier (fid/orig_fid/grid_fid).")
-
-  # Robustness: Ensure grouping columns exist before pivoting
-  # (Removed redundant AOOGrid join; input GPKG is authoritative)
-}
-
-# 2. Define grouping columns to keep
-#    (Must match what is used in make-signed-bars-data and hotspots_config)
-pivot_groupings <- c("c_fid", "iso3", "continent", "region_un", "subregion", "nev_name", "region_wb", "income_grp", "WWF_biome")
-pivot_groupings <- intersect(pivot_groupings, names(sf_f))
-
-# 3. Identify change columns
-chg_cols <- grep("_(abs|pct)_chg$", names(sf_f), value = TRUE)
-if (length(chg_cols) == 0) {
-  stop("CRITICAL: No change columns found matching '_(abs|pct)_chg$'. Check input GPKG columns.")
-}
-service_suffix_pattern <- "_(mean|sum)$"
-service_prefix_pattern <- "^(mean|sum|stdev|valid_count)_"
-
-# Optimization: Deduplicate columns mapping to the same service before pivoting
-matches <- stringr::str_match(chg_cols, "^(.*)_(abs|pct)_chg$")
-col_map <- tibble::tibble(
-  col  = chg_cols,
-  base = matches[,2],
-  type = matches[,3]
-) |>
-  dplyr::filter(!stringr::str_detect(base, "^(stdev|valid_count)_")) |>
-  dplyr::mutate(service_norm = stringr::str_remove(base, service_suffix_pattern)) |>
-  dplyr::mutate(service_norm = stringr::str_remove(service_norm, service_prefix_pattern)) |>
-  dplyr::group_by(service_norm, type) |>
-  dplyr::slice(1) |>
-  dplyr::ungroup()
-chg_cols <- col_map$col
-
-message("Pivoting ", length(chg_cols), " change columns to long format...")
-
-# 4. Pivot to long format
-#    Structure: fid, c_fid, <groupings>, service, abs_chg, pct_chg
-plt_long <- sf_f |>
-  dplyr::select(dplyr::any_of(c("fid", pivot_groupings)), dplyr::all_of(chg_cols)) |>
-  tidyr::pivot_longer(
-    cols = dplyr::all_of(chg_cols),
-    names_to = c("service", ".value"),
-    names_pattern = "^(.*)_(abs|pct)_chg$"
-  ) |>
-  # Normalize service names to canonical forms (matching HOTS_CFG)
-  dplyr::mutate(service = stringr::str_remove(service, service_suffix_pattern)) |>
-  dplyr::mutate(service = stringr::str_remove(service, service_prefix_pattern)) |>
-  dplyr::mutate(service = tolower(service)) |>
-  dplyr::mutate(service = dplyr::recode(service, !!!canonical_lookup)) |>
-  dplyr::rename(abs_chg = abs, pct_chg = pct) |>
-  dplyr::mutate(service = as.factor(service)) |>
-  # Safety: Clamp any Infinite values (from 0 baseline) to +/- 200%
-  # This ensures emerging/disappearing services are captured as max change, not dropped.
-  dplyr::mutate(pct_chg = dplyr::case_when(
-    is.infinite(pct_chg) & pct_chg > 0 ~ 200,
-    is.infinite(pct_chg) & pct_chg < 0 ~ -200,
-    TRUE ~ pct_chg
-  )) |>
-  # Scrub floating point dust from Python raster overlap that creates fake 200% hotspots
-  dplyr::mutate(
-    pct_chg = ifelse(!is.na(abs_chg) & abs(abs_chg) < 1e-6, 0, pct_chg)
-  )
-
-# Diagnostic: Check for NAs in pivoted data
-if (nrow(plt_long) == 0) {
-  stop("CRITICAL: plt_long is empty after pivot. The spatial coordinate join likely failed (0 matches) due to a CRS mismatch.")
-}
-
-na_pct <- sum(is.na(plt_long$pct_chg))
-if (na_pct == nrow(plt_long)) {
-  stop("CRITICAL: All pct_chg values in plt_long are NA. Check input data (10k_change_calc.gpkg).")
-}
-
-# 5. Cache the result (optional but helpful for debugging)
-rds_path <- file.path(data_dir(), "processed", paste0("plt_long", params$output_suffix, ".rds"))
-dir.create(dirname(rds_path), recursive = TRUE, showWarnings = FALSE)
-saveRDS(plt_long, rds_path)
-message("plt_long generated and cached to: ", rds_path)
-}
+plt_long <- readRDS(rds_path)
 ```
 
 ## Hotspot extraction workflow (global + subregional)

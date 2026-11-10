@@ -95,3 +95,6 @@ private/
 # regenerable plots (check figures, deck bar charts)
 outputs/plots/bars/
 outputs/plots/maps/native_check/
+
+# targets pipeline store (rebuilt by tar_make)
+/_targets/
