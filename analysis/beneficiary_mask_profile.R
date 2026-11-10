@@ -16,7 +16,7 @@
 # Output folder: outputs/tables/beneficiary_masks/. Read by
 # docs/reports/phase4_beneficiary/phase4_beneficiary_disproportionality_report.qmd.
 #
-# Run from the repo root (PowerShell; sf segfaults under Git Bash):
+# Run from the repo root:
 #   Rscript analysis/beneficiary_mask_profile.R
 
 suppressPackageStartupMessages({

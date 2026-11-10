@@ -6,7 +6,7 @@ strong change (SPC of 20% or more): adverse, favourable, and both at once (the s
 Windows need at least half of their area valid. Prints the top windows per criterion, keeping only
 windows at least 8 degrees apart, and writes them to outputs/tables/change_map_stats_native/inset_candidates.csv.
 
-Usage: .venv/Scripts/python.exe analysis/find_change_insets.py [window_deg]
+Usage: .venv/bin/python analysis/find_change_insets.py [window_deg]
 """
 import sys
 from pathlib import Path

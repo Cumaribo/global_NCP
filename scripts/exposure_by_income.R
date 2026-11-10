@@ -7,8 +7,10 @@
 
 suppressMessages({library(sf); library(terra); library(exactextractr); library(dplyr); library(readr); library(here)})
 setwd(here())
+source(here("R", "paths.R"))
 
-ls_r <- rast("C:/Users/JerónimoRodríguezEsc/data/global_ncp/Raw/Beneficiaries/Landscan/landscan-global-2023-assets/landscan-global-2023.tif")
+ls_r <- rast(file.path(data_dir(), "raw", "Beneficiaries", "Landscan", "landscan-global-2023-assets",
+                    "landscan-global-2023.tif"))
 union_r <- rast(Sys.glob("data/processed/beneficiaries/run_2026-07-29_5service/*hotspot_count_1plus_beneficiaries/full_raster_extent_union_population.tif"))
 
 grid <- st_read("data/processed/10k_change_calc.gpkg",

@@ -3,7 +3,6 @@
 #     driver definition as analysis/attribution_null_model.R)
 #   - KS statistic heatmap, labelled with Cliff's Delta (replaces the separate KS and directionality
 #     figures; the Cliff's Delta values are also the Results table)
-#   - serviceshed multiplier dumbbells by biome and income group
 #
 # Usage: Rscript scripts/mapping/make_annex_figures.R [out_root]   (default outputs/plots)
 
@@ -73,24 +72,4 @@ p <- ggplot(ks, aes(service, var, fill = D)) +
 dir.create(file.path(out_root, "ks"), recursive = TRUE, showWarnings = FALSE)
 ggsave(file.path(out_root, "ks", "ks_heatmap.png"), p, width = 8, height = 3.2, dpi = 300, bg = "white")
 
-# --- multiplier dumbbells ---------------------------------------------------------------------------
-drop <- c("Rock & Ice", "Lakes", "2. High income: nonOECD")
-for (g in c("WWF_biome", "income_grp")) {
-  m <- read_csv(file.path("outputs", "tables", paste0("multiplier_summary_", g, ".csv")), show_col_types = FALSE) |>
-    rename(group = 1) |> filter(!group %in% drop, !is.na(group)) |>
-    mutate(group = sub("^[0-9]\\. ", "", group),
-           group = reorder(group, `Connected Beneficiaries`)) |>
-    pivot_longer(c(`Local Residents`, `Connected Beneficiaries`), names_to = "who", values_to = "people") |>
-    mutate(who = factor(who, levels = c("Local Residents", "Connected Beneficiaries"),
-                        labels = c("Local residents (inside hotspot cells)", "Connected beneficiaries")))
-  p <- ggplot(m, aes(people / 1e6, group)) +
-    geom_line(aes(group = group), colour = "grey75", linewidth = 1.2) +
-    geom_point(aes(colour = who), size = 2.6) +
-    scale_colour_manual(values = c("grey30", orange), name = NULL) +
-    scale_x_log10(labels = scales::label_comma(suffix = " M"), expand = expansion(mult = c(0.05, 0.08))) +
-    labs(x = "People (log scale)", y = NULL) +
-    theme_minimal(base_size = 10) + theme(legend.position = "bottom", panel.grid.minor = element_blank())
-  ggsave(file.path(out_root, paste0("exposure_multiplier_dumbbell_", g, ".png")), p,
-         width = 7.5, height = 1.2 + 0.25 * length(unique(m$group)), dpi = 300, bg = "white")
-}
 message("done")

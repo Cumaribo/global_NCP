@@ -12,7 +12,7 @@
 # modelled land (no pixels exist further north).
 #
 # Output: outputs/tables/change_map_stats_native/{services,regions,landscapes,frontier_by_region}.csv
-# Run from the repo root (PowerShell): Rscript analysis/change_map_stats_native.R
+# Run from the repo root: Rscript analysis/change_map_stats_native.R
 
 suppressPackageStartupMessages({library(terra); library(sf); library(dplyr); library(tidyr); library(readr); library(here)})
 source(here("R", "landscapes.R"))

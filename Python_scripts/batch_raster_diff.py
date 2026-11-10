@@ -21,7 +21,7 @@ from tqdm import tqdm
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
 # Paths
-DATA_ROOT = Path("/home/jeronimo/data/global_ncp")
+DATA_ROOT = Path(os.environ.get("GLOBAL_NCP_DATA", Path(__file__).resolve().parents[1] / "data"))
 INPUT_DIR = DATA_ROOT / "raw/Spring/Inspring"
 OUTPUT_DIR = DATA_ROOT / "2020_1992_chg"
 

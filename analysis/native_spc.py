@@ -19,7 +19,7 @@ data/processed/native_spc/<service>_spc_native.tif (insets, the explorer's zooma
 
 SPC is a ratio of the same pixel in two years, so it needs no per-area conversion.
 
-Usage: .venv/Scripts/python.exe analysis/native_spc.py <service> [factor]   (factor default 18 = 0.05 deg)
+Usage: .venv/bin/python analysis/native_spc.py <service> [factor]   (factor default 18 = 0.05 deg)
 Output: data/processed/native_spc/<service>_agg_f<factor>.tif
 """
 import sys

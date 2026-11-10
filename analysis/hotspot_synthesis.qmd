@@ -30,7 +30,7 @@ This notebook consolidates all spatial summary statistics for global hotspots in
 
 3.  **Relative Intensity (Enrichment Score)**
     -   **Question**: Is a region bearing a disproportionate burden of hotspots compared to its size?
-    -   **Formula**: `Global Share / Expected Share`, where `Expected Share` is the region's percentage of the total global land area.
+    -   **Formula**: `Global Share / Expected Share`, where `Expected Share` is the region's percentage of the cells where the service has a value.
     -   **Interpretation**: A score > 1 indicates the region is a "hotspot of hotspots"—it contains more of the crisis than would be expected based on its size alone.
 
 4.  **Multi-service Hotspots ("Hotness")**
@@ -44,21 +44,21 @@ This notebook consolidates all spatial summary statistics for global hotspots in
 
 ## Data Dictionary for Output Tables
 
-This notebook produces three key summary tables in the `processed/tables/` directory. Their columns are defined below.
+This notebook reads `hotspot_area_stats.csv`, built from the production hotspot set by `analysis/rebuild_hotspot_area_stats.R`, and writes the two other tables below to `processed/tables/`. The relative-prevalence figures in the paper come from `scripts/mapping/make_hotspot_summary_figures.R`.
 
-### `hotspot_area_stats.csv`
+### `hotspot_area_stats.csv` (input)
 
 | Column | Meaning |
 |:---|:---|
 | `service` | The ecosystem service being analyzed. |
 | `group` | The specific value of the grouping variable (e.g., 'East Asia & Pacific', 'Low income'). |
-| `n_total` | Total number of valid grid cells within that `group`. |
+| `n_total` | Number of evaluated cells in that `group` where the service has a value. |
 | `n_hot` | Number of hotspot cells within that `group`. |
 | `pct_area` | **Hotspot Intensity (Coverage)**. The percentage of the group's area that is a hotspot. Formula: `(n_hot / n_total) * 100`. |
 | `global_n_hot` | The total number of hotspots for that service across the entire globe. |
 | `pct_share` | **Global Share**. The percentage of all global hotspots for a service that are located within this `group`. Formula: `(n_hot / global_n_hot) * 100`. |
 | `grouping_var` | The grouping variable used for the aggregation (e.g., 'region_wb', 'income_grp'). |
-| `expected_share` | The group's percentage of the total global land area. This is the share of hotspots the group *would* have if hotspots were distributed evenly. |
+| `expected_share` | The group's percentage of the cells where the service has a value. This is the share of hotspots the group *would* have if hotspots were distributed evenly. |
 | `relative_intensity` | **Enrichment Score**. A measure of disproportionate burden. It is the ratio of the group's actual share of hotspots to its expected share. A score > 1 indicates the region is a "hotspot of hotspots." Formula: `pct_share / expected_share`. |
 
 ### `hotspot_multiservice_stats.csv`
@@ -312,70 +312,20 @@ hs_global_obj <- extract_hotspots(
 #| echo: false
 #| eval: true
 
+# The prevalence table is built by analysis/rebuild_hotspot_area_stats.R from the production
+# hotspot set (hotspots_global_pct.gpkg), with each service's denominator restricted to the cells
+# where it has a value. This report only reads it.
+area_stats_path <- file.path(data_dir(), "processed", "tables", "hotspot_area_stats.csv")
+if (!file.exists(area_stats_path)) {
+  stop("hotspot_area_stats.csv not found; run Rscript analysis/rebuild_hotspot_area_stats.R --replace")
+}
+hotspot_area_stats <- readr::read_csv(area_stats_path, show_col_types = FALSE) %>%
+  dplyr::filter(!service %in% exclude_services)
+
+# per-cell hotspot flags, used by the exposure section below
 hs_flags <- hs_global_obj$hotspots_df %>%
   dplyr::select(fid, service) %>%
   dplyr::mutate(is_hotspot = 1)
-
-global_totals <- hs_flags %>%
-  dplyr::count(service, name = "global_n_hot")
-
-# Cells actually eligible for each service (i.e. present in plt_long for that
-# service). Some services (Coastal Risk + its retention-ratio counterparts)
-# are only geographically valid on a narrow subset of land cells; denominators
-# must be built from this eligible set, not the full land grid, or
-# expected_share/relative_intensity get computed against land area a service
-# could never occupy in the first place (see WORKLOG.md, 2026-08-11, Coastal
-# Risk denominator bug).
-valid_cells_by_svc <- plt_long %>%
-  dplyr::select(fid, service) %>%
-  dplyr::distinct() %>%
-  dplyr::mutate(service = as.character(service))
-
-area_stats_list <- list()
-
-for (g in valid_groupings) {
-  stats_all <- lapply(HOTS_CFG$svc_order, function(svc) {
-    grid_svc <- valid_cells_by_svc %>%
-      dplyr::filter(service == svc) %>%
-      dplyr::inner_join(grid_df %>% dplyr::select(fid, dplyr::all_of(g)), by = "fid") %>%
-      dplyr::left_join(hs_flags %>% dplyr::filter(service == svc) %>% dplyr::mutate(service = as.character(service)), by = c("fid", "service")) %>%
-      dplyr::mutate(is_hotspot = tidyr::replace_na(is_hotspot, 0)) %>%
-      # Apply master exclusions
-      dplyr::filter(!service %in% exclude_services) %>%
-      dplyr::filter(!.data[[g]] %in% exclude_regions) %>%
-      dplyr::filter(!is.na(.data[[g]]))
-
-    grid_svc %>%
-      dplyr::group_by(service, group = .data[[g]]) %>%
-      dplyr::summarise(
-        n_total = dplyr::n(),
-        n_hot   = sum(is_hotspot),
-        pct_area = (n_hot / n_total) * 100,
-        .groups = "drop"
-      )
-  })
-
-  stats <- dplyr::bind_rows(stats_all) %>%
-    dplyr::left_join(global_totals, by = "service") %>%
-    dplyr::group_by(service) %>%
-    dplyr::mutate(
-      pct_share = (n_hot / global_n_hot) * 100,
-      grouping_var = g,
-      expected_share = (n_total / sum(n_total)) * 100,
-      relative_intensity = ifelse(expected_share > 0, pct_share / expected_share, NA)
-    ) %>%
-    dplyr::ungroup() %>%
-    dplyr::arrange(desc(pct_area))
-
-  area_stats_list[[g]] <- stats
-}
-
-hotspot_area_stats <- dplyr::bind_rows(area_stats_list)
-
-out_csv_path <- file.path(data_dir(), "processed", "tables", "hotspot_area_stats.csv")
-dir.create(dirname(out_csv_path), recursive = TRUE, showWarnings = FALSE)
-readr::write_csv(hotspot_area_stats, out_csv_path)
-message("Hotspot area statistics saved to: ", out_csv_path)
 ```
 
 ```{r}
@@ -491,20 +441,8 @@ for (g_var in valid_groupings) {
          p_share / key_panel + plot_layout(heights = c(10, key_height)),
          width = 14, height = 10 + key_height, bg = "white")
 
-  # 3. Relative Prevalence Plot (renamed from "Relative Intensity" 2026-09-23 per Becky's BC10 --
-  # "intensity" now names the multi-service overlap-count map instead, see paper Fig. 5)
-  p_enrich <- ggplot(plot_data, aes(x = relative_intensity, y = group)) +
-    geom_col(aes(alpha = relative_intensity > 1), fill = "#E83737") +
-    geom_vline(xintercept = 1, linetype = "dashed", color = "black") +
-    facet_wrap(~ service, scales = "free_x", ncol = 3) +
-    scale_alpha_manual(values = c("TRUE" = 1, "FALSE" = 0.4), guide = "none") +
-    labs(x = "Relative Prevalence Score (Regional Hotspot % ÷ Global Average [~5%])", y = NULL) +
-    scale_y_discrete(labels = function(x) group_id_map[x]) +
-    base_theme
-
-  ggsave(file.path(out_intensity_dir, paste0("hotspot_relative_intensity_", tolower(g_var), ".png")),
-         p_enrich / key_panel + plot_layout(heights = c(10, key_height)),
-         width = 14, height = 10 + key_height, bg = "white")
+  # The relative-prevalence figures (hotspot_relative_intensity_*.png) are made by
+  # scripts/mapping/make_hotspot_summary_figures.R.
 }
 ```
 

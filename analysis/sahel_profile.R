@@ -10,7 +10,7 @@
 # from the granular metrics (10k_lcc_granular_metrics.gpkg): the 15-18 N band is a grassland gain.
 #
 # Output: outputs/tables/change_map_stats_native/sahel_profile.csv, sahel_landcover_by_band.csv
-# Run from the repo root (PowerShell): Rscript analysis/sahel_profile.R
+# Run from the repo root: Rscript analysis/sahel_profile.R
 
 suppressPackageStartupMessages({library(terra); library(sf); library(dplyr); library(tidyr); library(readr); library(here)})
 

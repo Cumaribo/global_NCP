@@ -15,7 +15,7 @@ square-root colour stretch so moderate changes stay visible. Orange = adverse fo
 
 A locator map on top shows where the five windows are.
 
-Usage: .venv/Scripts/python.exe scripts/mapping/make_native_change_insets.py
+Usage: .venv/bin/python scripts/mapping/make_native_change_insets.py
 Writes: outputs/plots/maps/native_change_insets.png
 """
 from pathlib import Path

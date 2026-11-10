@@ -17,8 +17,10 @@
 
 suppressMessages({library(sf); library(dplyr); library(readr); library(tidyr); library(ggplot2); library(here)})
 setwd(here())
+source(here("R", "paths.R"))
 
-landscan <- "C:/Users/JerónimoRodríguezEsc/data/global_ncp/Raw/Beneficiaries/Landscan/landscan-global-2023-assets/landscan-global-2023.tif"
+landscan <- file.path(data_dir(), "raw", "Beneficiaries", "Landscan", "landscan-global-2023-assets",
+                    "landscan-global-2023.tif")
 suppressMessages({library(terra); library(exactextractr)})
 ls_r <- rast(landscan)
 hot_geom <- st_read("data/processed/hotspots/pct/global/hotspots_global_pct.gpkg", quiet = TRUE)[, c("grid_fid", "hotspot_count")]

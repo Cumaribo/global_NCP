@@ -21,7 +21,7 @@ and what replaced it. Cell counts and denominators: `docs/cell_universe.md`.
 | Beneficiary-mask KS (phase 4) | `data/processed/tables/beneficiary_mask_coverage_10km.csv` + `intersection_mask_coverage_10km.csv` (inputs, 08-07/10); results in `outputs/tables/beneficiary_masks/` | 10-14 | Rebuilt by `analysis/beneficiary_mask_profile.R`; the 08-07 `ks_results_beneficiary_masks*.csv` reproduce within 0.002 and are superseded. Masks from the 07-29 run (hotspot set current). |
 | Hotspot KS by geography | `outputs/tables/ks_hotspots_stratified.csv` | 10-14 | `analysis/ks_hotspots_stratified.R`: WHO-section deltas pooled / within region / within country |
 | LCC overlap (Supplement) | `data/processed/tables/lcc_*.csv`, `lc_grid_fid_to_master_fid_crosswalk.csv` | 09-03 / 07-08 | |
-| Population (exposure) | `~/data/global_ncp/Raw/Beneficiaries/Landscan/landscan-global-2023-assets/landscan-global-2023.tif` | | World total 7,982 M |
+| Population (exposure) | `raw/Beneficiaries/Landscan/landscan-global-2023-assets/landscan-global-2023.tif` | | World total 7,982 M |
 
 ## Superseded: archived 2026-10-07
 

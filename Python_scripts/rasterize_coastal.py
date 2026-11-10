@@ -11,7 +11,7 @@ from tqdm import tqdm
 # Paths (set GLOBAL_NCP_DATA in your environment)
 data_root = os.environ.get("GLOBAL_NCP_DATA", "")
 if not data_root:
-    raise RuntimeError("GLOBAL_NCP_DATA is not set; expected /home/jeronimo/data/global_ncp")
+    raise RuntimeError("GLOBAL_NCP_DATA is not set; point it at the data package root")
 data_root = Path(data_root)
 
 points_fp = Path(

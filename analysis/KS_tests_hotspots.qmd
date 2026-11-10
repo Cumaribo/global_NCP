@@ -102,7 +102,7 @@ Uses the hotspot definition from the extraction report to compare hotspots vs no
 ::: callout-note
 **Exporting KS results for review and further interpretation**
 
-The full KS results are saved as a CSV in the processed data directory (typically `/home/jeronimo/data/global_ncp/processed/ks_results_hot_vs_non.csv`). You can share this file for external review, meta-analysis, or further interpretation in any statistical software.
+The full KS results are saved as a CSV under the data root (`processed/tables/ks_results_hot_vs_non.csv`). You can share this file for external review, meta-analysis, or further interpretation in any statistical software.
 
 - **For R users:**
   ```r
@@ -111,8 +111,8 @@ The full KS results are saved as a CSV in the processed data directory (typicall
 - **For Python users:**
   ```python
   import pandas as pd
-  # Note: You may need to define the path manually if not running in an R-integrated environment
-  processed_data_dir = "/home/jeronimo/data/global_ncp/processed"
+  import os
+  processed_data_dir = os.path.join(os.environ.get("GLOBAL_NCP_DATA", "data"), "processed")
   ks_res = pd.read_csv(f'{processed_data_dir}/tables/ks_results_hot_vs_non.csv')
   ```
 :::

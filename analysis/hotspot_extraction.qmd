@@ -103,7 +103,6 @@ invisible(lapply(list.files(here::here("R"), pattern = "\\.R$", full.names = TRU
 
 # ---- Python (enable when needed) ----------------------------------------
 library(reticulate)
-# use_virtualenv("/home/jeronimo/venvs/coastal_snap_env", required = TRUE)
 
 ```
 
@@ -548,7 +547,7 @@ for (g in groupings) {
 ::: callout-note
 **Data sharing and external validation**
 
-The pivoted long table (`plt_long`) is exported as an RDS file to the processed data directory (e.g., `/home/jeronimo/data/global_ncp/processed/plt_long.rds`). This file contains all per-cell, per-service change metrics and is the canonical input for hotspot and KS analyses.
+The pivoted long table (`plt_long`) is exported as an RDS file under the data root (`processed/plt_long.rds`). This file contains all per-cell, per-service change metrics and is the canonical input for hotspot and KS analyses.
 
 - **For R users:** Load with:
   ```r
@@ -558,8 +557,8 @@ The pivoted long table (`plt_long`) is exported as an RDS file to the processed 
 - **For Python users:** Use `pyreadr` (`pip install pyreadr`), e.g.:
   ```python
   import pyreadr
-  # Note: You may need to define the path manually if not running in an R-integrated environment
-  processed_data_dir = "/home/jeronimo/data/global_ncp/processed"
+  import os
+  processed_data_dir = os.path.join(os.environ.get("GLOBAL_NCP_DATA", "data"), "processed")
   result = pyreadr.read_r(f'{processed_data_dir}/plt_long.rds')
   df = result[None]
   ```

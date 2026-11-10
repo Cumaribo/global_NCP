@@ -9,7 +9,7 @@
 # values removed (Suriname and French Guiana carry Gini = 1.39; Guyana ~0.78).
 #
 # Output: outputs/tables/ks_hotspots_stratified.csv
-# Run from the repo root (PowerShell): Rscript analysis/ks_hotspots_stratified.R
+# Run from the repo root: Rscript analysis/ks_hotspots_stratified.R
 
 suppressPackageStartupMessages({
   library(dplyr)

@@ -6,7 +6,7 @@
 # region and by country).
 #
 # Output: outputs/tables/change_map_stats/{services,regions,countries}.csv
-# Run from the repo root (PowerShell): Rscript analysis/change_map_stats.R
+# Run from the repo root: Rscript analysis/change_map_stats.R
 
 suppressPackageStartupMessages({library(dplyr); library(readr)})
 source("R/paths.R")

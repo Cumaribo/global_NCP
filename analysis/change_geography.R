@@ -10,7 +10,7 @@
 # exports, a decrease for pollination and nature access. Co-occurrence, not attribution.
 #
 # Output: outputs/tables/change_map_stats/{landscapes,frontier_by_region}.csv
-# Run from the repo root (PowerShell): Rscript analysis/change_geography.R
+# Run from the repo root: Rscript analysis/change_geography.R
 
 suppressPackageStartupMessages({library(sf); library(dplyr); library(tidyr); library(readr); library(here)})
 source(here("R", "landscapes.R"))

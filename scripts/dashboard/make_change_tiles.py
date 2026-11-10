@@ -11,7 +11,7 @@ Each tile pixel is the mean of the native pixels it covers (average resampling):
 0.05-degree aggregates (analysis/native_spc.py), deeper zooms from the native rasters (SPC) or the raw
 1992 and 2020 rasters (absolute). Empty tiles are not written; Leaflet enlarges tiles beyond the last level.
 
-Usage: .venv/Scripts/python.exe scripts/dashboard/make_change_tiles.py <service|all> [spc|abs] [max_zoom] [workers]
+Usage: .venv/bin/python scripts/dashboard/make_change_tiles.py <service|all> [spc|abs] [max_zoom] [workers]
 Writes: data/processed/dashboard/tiles/<service>[_abs]/{z}/{x}/{y}.png
 """
 import csv

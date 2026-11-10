@@ -38,7 +38,7 @@ if (.GLOBAL_NCP_DATA == "") {
     stop(
       "GLOBAL_NCP_DATA is not set or directory not found.\n",
       "Set it in ~/.Renviron, e.g.\n",
-      "GLOBAL_NCP_DATA=/home/jeronimo/data/global_ncp"
+      "GLOBAL_NCP_DATA=/path/to/global_ncp_data"
     )
   }
 }

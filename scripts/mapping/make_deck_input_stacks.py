@@ -5,7 +5,7 @@ input group to docs/presentations/images/: stack_services.png, stack_landcover.p
 stack_socioeconomic.png. Each map is squashed and sheared into a parallelogram and the layers are
 offset upward, top layer last, with its name beside it.
 
-Usage: .venv/Scripts/python.exe scripts/mapping/make_deck_input_stacks.py
+Usage: .venv/bin/python scripts/mapping/make_deck_input_stacks.py
 """
 from pathlib import Path
 

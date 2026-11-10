@@ -7,7 +7,7 @@ shows the mean per-hectare change of those pixels (2020 minus 1992). Same style 
 maps: orange = adverse, teal = favourable, colour limits at the 1st/99th percentile of the display
 pixels, near-zero values faded. Nitrogen and sediment export are modelled between 56 S and 60 N only.
 
-Usage: .venv/Scripts/python.exe scripts/mapping/make_native_change_maps.py
+Usage: .venv/bin/python scripts/mapping/make_native_change_maps.py
 Writes: outputs/plots/maps/global_change_native_spc.png, global_change_native_abs.png
 """
 import os

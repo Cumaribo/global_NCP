@@ -7,7 +7,7 @@ ground size (4 degrees of latitude, longitude span widened by 1/cos(latitude)). 
 land services of the area-weighted share of native pixels with strong change (SPC of 20% or more) in either
 direction, from the native-SPC aggregates (analysis/native_spc.py).
 
-Usage: .venv/Scripts/python.exe analysis/best_change_area.py lat_min lat_max lon_min lon_max
+Usage: .venv/bin/python analysis/best_change_area.py lat_min lat_max lon_min lon_max
 """
 import sys
 from pathlib import Path

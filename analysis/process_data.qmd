@@ -47,8 +47,6 @@ library(exactextractr)
 library(httpgd)
 load_all()
 
-# set venv for Python
-# use_virtualenv("/home/jeronimo/venvs/coastal_snap_env", required = TRUE)
 
 # Centralize data roots (set GLOBAL_NCP_DATA in ~/.Renviron)
 data_root <- data_dir()

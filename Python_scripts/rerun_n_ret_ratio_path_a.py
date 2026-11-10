@@ -16,8 +16,8 @@ Steps:
      -> zonal_stats_toolkit/runner.py analysis_configs/path_a_n_ret_ratio_rerun.ini
 
 Run inside the project Docker image:
-  MSYS_NO_PATHCONV=1 docker run --rm -v "C:/projects:/projects" \
-    -v "C:/Users/JerónimoRodríguezEsc/data/global_ncp:/gncp" \
+  docker run --rm -v "$HOME/projects:/projects" \
+    -v "$GLOBAL_NCP_DATA:/gncp" \
     therealspring/global_ncp-computational-environment:latest bash -c \
     "micromamba run -n geopy311 pip install -q datasketches tqdm fiona && \
      micromamba run -n geopy311 python /projects/global_NCP/Python_scripts/rerun_n_ret_ratio_path_a.py"

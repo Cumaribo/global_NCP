@@ -8,7 +8,7 @@
 # cropland expansion when the paper's map statistics are computed from native pixels.
 #
 # Output: data/processed/native_spc/grid_fid_005deg.tif, grid_fid_natacc_6km.tif
-# Run from the repo root (PowerShell): Rscript analysis/native_grid_lookup.R
+# Run from the repo root: Rscript analysis/native_grid_lookup.R
 
 suppressPackageStartupMessages({library(terra); library(here)})
 

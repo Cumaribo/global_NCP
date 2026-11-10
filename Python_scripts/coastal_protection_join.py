@@ -13,7 +13,7 @@ def _set_geom(gdf):
 
 
 def _default_interim():
-    root = Path(os.environ.get("GLOBAL_NCP_DATA", "/home/jeronimo/data/global_ncp"))
+    root = Path(os.environ.get("GLOBAL_NCP_DATA", Path(__file__).resolve().parents[1] / "data"))
     return root / "interim"
 
 

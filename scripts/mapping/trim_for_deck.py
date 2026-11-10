@@ -4,7 +4,7 @@ Paper figures carry wide white margins that make them small on a slide. This wri
 docs/presentations/images/<name>_tight.png for each figure given, cropped to its content plus a
 small pad. The paper keeps using the originals.
 
-Usage: .venv/Scripts/python.exe scripts/mapping/trim_for_deck.py outputs/plots/.../figure.png [...]
+Usage: .venv/bin/python scripts/mapping/trim_for_deck.py outputs/plots/.../figure.png [...]
 """
 import sys
 from pathlib import Path

@@ -19,21 +19,26 @@ Usage (edit the CONFIG block below, then run):
     python scripts/merge_new_variable_into_change_calc.py
 """
 
+import os
 import shutil
+from pathlib import Path
 import sqlite3
 
 # =============================== CONFIG =====================================
-BASE_GPKG = r"C:\projects\global_NCP\data\processed\10k_change_calc.gpkg"
+REPO = Path(__file__).resolve().parents[1]
+DATA = Path(os.environ.get("GLOBAL_NCP_DATA", REPO / "data"))
+
+BASE_GPKG = str(DATA / "processed" / "10k_change_calc.gpkg")
 BASE_TABLE = "10k_change_calc"
 
-NEW_GPKG = r"C:\projects\global_NCP\summary_pipeline_workspace_ha\grid_10km_land_synth_zonal_2026_08_29_02_31_31.gpkg"
+NEW_GPKG = str(REPO / "summary_pipeline_workspace_ha" / "grid_10km_land_synth_zonal_2026_08_29_02_31_31.gpkg")
 NEW_TABLE = "grid_10km_land_synth_zonal_2026_08_29_02_31_31"
 # Raw per-year columns in NEW_GPKG to pull in and compute change for.
 NEW_VALUE_COLS = ["C_Prot_service_1992_mean", "C_Prot_service_2020_mean"]
 
 # Output: a clearly-named COPY, never overwrite BASE_GPKG directly until the result is verified
 # and someone deliberately promotes it (rename/copy over the canonical file by hand).
-OUT_GPKG = r"C:\projects\global_NCP\data\processed\10k_change_calc_DRYRUN_coastal.gpkg"
+OUT_GPKG = str(DATA / "processed" / "10k_change_calc_DRYRUN_coastal.gpkg")
 
 # Canonical change-column prefix + the two output column names this run produces.
 CHANGE_PREFIX = "c_prot_service"

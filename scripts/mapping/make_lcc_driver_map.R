@@ -81,7 +81,7 @@ message("Transforming to Equal Earth projection (EPSG:8857)...")
 sf_data <- st_transform(sf_data, crs = "EPSG:8857")
 
 message("Reading and transforming base map...")
-base_map_path <- "/home/jeronimo/data/global_ncp/vector_basedata/cartographic_ee_r264_correspondence.gpkg"
+base_map_path <- file.path(data_dir(), "vector_basedata", "cartographic_ee_r264_correspondence.gpkg")
 base_sf <- st_read(base_map_path, quiet = TRUE)
 base_sf <- st_transform(base_sf, crs = "EPSG:8857")
 

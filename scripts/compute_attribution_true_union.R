@@ -1,17 +1,14 @@
-# Computes the true cell-level union overlap between ES hotspots and LCC driver
-# hotspots across all 5 current drivers (Forest_Loss, Crop_Exp, Urban_Exp,
-# Grassland_Loss, Grassland_Gain), replacing the stale, 2-driver
-# lcc_es_hotspot_overlap.csv (last generated 2026-05-21, superseded by the
-# 5-driver pct/abs refactor of 2026-06-04, but never itself regenerated).
+# Cell-level overlap between ES hotspots and land cover driver hotspots, per driver
+# and for the union of all 5 drivers (Forest_Loss, Crop_Exp, Urban_Exp,
+# Grassland_Loss, Grassland_Gain), with risk ratios, odds ratios and chi-square tests.
 #
-# Uses the exact same driver-hotspot definition as the live per-driver pipeline
-# in analysis/hotspot_extraction.qmd (top-5% cutoff via quantile(.,0.95) over
-# the full 10km grid) and the canonical ES-hotspot cell set already used
-# throughout the book (hotspots_global_pct.gpkg, hotspot_count >= 1, the same
-# 225,113 cells behind the Ch06 3.1B in-situ population figure).
+# Driver hotspots use the same definition as analysis/hotspot_extraction.qmd (top 5%
+# via quantile(., 0.95) over the full 10 km grid). ES hotspots are the production set
+# (hotspots_global_pct.gpkg, 189,932 cells).
 #
-# No script previously computed the union across drivers -- only per-driver
-# marginals existed. This fills that gap and writes reproducible outputs.
+# Usage: Rscript scripts/compute_attribution_true_union.R
+# Writes: processed/tables/lcc_driver_magnitude_summary.csv,
+#         lcc_es_hotspot_per_driver_risk.csv, lcc_es_hotspot_true_union.csv
 #
 # IMPORTANT: 10k_lcc_granular_metrics.gpkg's own `grid_fid` is a row-index into
 # its OWN source grid (AOOGrid_10x10km_land_4326_clean.gpkg, 1,691,819 cells),
