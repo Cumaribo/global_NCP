@@ -11,6 +11,7 @@
 suppressMessages({library(dplyr); library(readr); library(ggplot2); library(here)})
 setwd(here())
 
+source(here::here("R", "paths.R"))
 args <- commandArgs(trailingOnly = TRUE)
 out_root <- if (length(args)) args[1] else "outputs/plots"
 
@@ -45,7 +46,7 @@ fig_height <- function(n_groups) 1.0 + 0.22 * n_groups
 # income group only (its denominator is coastal cells, and a coastal cell's biome is just the land
 # biome behind that stretch of coast, which says little about coastal risk).
 land_services <- setdiff(names(services), "C_Risk")
-stats <- read_csv("data/processed/tables/hotspot_area_stats.csv", show_col_types = FALSE)
+stats <- read_csv(file.path(data_dir(), "processed/tables/hotspot_area_stats.csv"), show_col_types = FALSE)
 dir.create(file.path(out_root, "intensity"), recursive = TRUE, showWarnings = FALSE)
 for (g in names(groupings)) {
   d <- stats |> filter(grouping_var == g, service %in% land_services) |>
@@ -91,10 +92,10 @@ message("wrote ", out)
 suppressMessages(library(sf))
 spc_cols <- c(N_export = "n_export_pct_chg", Sed_export = "sed_export_pct_chg",
               Pollination = "pollination_pct_chg", Nature_Access = "nature_access_pct_chg")
-prod_hot <- st_read("data/processed/hotspots/pct/global/hotspots_global_pct.gpkg",
+prod_hot <- st_read(file.path(data_dir(), "processed/hotspots/pct/global/hotspots_global_pct.gpkg"),
                     query = sprintf('SELECT grid_fid, %s FROM "hotspots_global_pct"', paste(land_services, collapse = ", ")),
                     quiet = TRUE) |> st_drop_geometry()
-grid <- st_read("data/processed/10k_change_calc.gpkg",
+grid <- st_read(file.path(data_dir(), "processed/10k_change_calc.gpkg"),
                 query = sprintf('SELECT grid_fid, %s, %s FROM "10k_change_calc"',
                                 paste(names(groupings), collapse = ", "), paste(spc_cols, collapse = ", ")),
                 quiet = TRUE) |> st_drop_geometry()
@@ -131,10 +132,10 @@ for (g in names(groupings)) {
 
 # --- coastal risk: SPC within its hotspot cells, by region and income group ----------------------
 # Production hotspot flags (same set as the prevalence table), SPC from the 10 km grid.
-c_hot <- st_read("data/processed/hotspots/pct/global/hotspots_global_pct.gpkg",
+c_hot <- st_read(file.path(data_dir(), "processed/hotspots/pct/global/hotspots_global_pct.gpkg"),
                  query = 'SELECT grid_fid FROM "hotspots_global_pct" WHERE C_Risk = 1', quiet = TRUE) |>
   st_drop_geometry()
-c_spc <- st_read("data/processed/10k_change_calc.gpkg",
+c_spc <- st_read(file.path(data_dir(), "processed/10k_change_calc.gpkg"),
                  query = 'SELECT grid_fid, region_wb, income_grp, c_risk_pct_chg FROM "10k_change_calc" WHERE c_risk_pct_chg IS NOT NULL',
                  quiet = TRUE) |>
   st_drop_geometry() |> filter(grid_fid %in% c_hot$grid_fid)

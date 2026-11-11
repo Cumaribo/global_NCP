@@ -402,12 +402,7 @@ source(here::here("R", "paths.R"))
 out_maps_dir <- here::here("outputs", "maps")
 dir.create(out_maps_dir, recursive = TRUE, showWarnings = FALSE)
 
-# Wipe out old maps before generating new ones to ensure clean state
-old_maps <- list.files(out_maps_dir, pattern = "\\.png$", full.names = TRUE)
-if (length(old_maps) > 0) {
-  unlink(old_maps)
-  message("Cleared ", length(old_maps), " old maps from: ", out_maps_dir)
-}
+# this script overwrites its own files; it does not clear the folder
 
 # Define your groupings and their corresponding GPKG file paths
 groupings_files <- list(
@@ -418,8 +413,8 @@ groupings_files <- list(
 )
 
 # 1. Generate First Look Overview Maps
-gpkg_global_pct <- here::here("data", "processed", "hotspots", "pct", "global", "hotspots_global_pct.gpkg")
-gpkg_global_abs <- here::here("data", "processed", "hotspots", "abs", "global", "hotspots_global_abs.gpkg")
+gpkg_global_pct <- file.path(data_dir(), "processed", "hotspots", "pct", "global", "hotspots_global_pct.gpkg")
+gpkg_global_abs <- file.path(data_dir(), "processed", "hotspots", "abs", "global", "hotspots_global_abs.gpkg")
 
 generate_first_look_map(gpkg_global_pct, file.path(out_maps_dir, "first_look_map_pct.png"))
 generate_first_look_map(gpkg_global_abs, file.path(out_maps_dir, "first_look_map_abs.png"))

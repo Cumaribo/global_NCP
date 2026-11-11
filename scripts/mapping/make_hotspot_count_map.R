@@ -13,12 +13,8 @@ source(here("R", "paths.R"))
 out_dir <- here("outputs", "plots", "maps")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
-# Wipe out old maps before generating new ones to ensure clean state
-old_maps <- list.files(out_dir, pattern = "\\.png$", full.names = TRUE)
-if (length(old_maps) > 0) {
-  unlink(old_maps)
-  message("Cleared ", length(old_maps), " old maps from: ", out_dir)
-}
+# outputs/plots/maps/ is shared with other scripts (native change maps, insets, coastal zooms):
+# this script overwrites its own files and must not clear the folder.
 
 # 1. First Look Map Function
 generate_first_look_map <- function(gpkg_path, out_file, metric) {

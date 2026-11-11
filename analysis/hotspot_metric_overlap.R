@@ -6,6 +6,7 @@
 
 suppressMessages({library(sf); library(dplyr)})
 setwd(here::here())
+source("R/paths.R")
 
 svc <- tibble::tribble(
   ~service,        ~spc,                    ~abs,                    ~base,
@@ -17,7 +18,7 @@ svc <- tibble::tribble(
 )
 
 read_flags <- function(m) {
-  st_read(sprintf("data/processed/hotspots/%s/global/hotspots_global_%s.gpkg", m, m),
+  st_read(file.path(data_dir(), "processed", "hotspots", m, "global", sprintf("hotspots_global_%s.gpkg", m)),
           query = sprintf('SELECT grid_fid, %s FROM "hotspots_global_%s"',
                           paste(svc$service, collapse = ", "), m), quiet = TRUE) |>
     st_drop_geometry()
@@ -25,7 +26,7 @@ read_flags <- function(m) {
 hot_pct <- read_flags("pct"); hot_abs <- read_flags("abs")
 
 cols <- unique(na.omit(c(svc$spc, svc$abs, svc$base)))
-chg <- st_read("data/processed/10k_change_calc.gpkg",
+chg <- st_read(file.path(data_dir(), "processed", "10k_change_calc.gpkg"),
                query = sprintf('SELECT grid_fid, %s FROM "10k_change_calc" WHERE continent NOT IN (\'Antarctica\', \'Seven seas (open ocean)\', \'Seven seas (Open Ocean)\') AND WWF_biome NOT IN (\'Lakes\', \'Rock & Ice\')',
                                paste(cols, collapse = ", ")), quiet = TRUE) |>
   st_drop_geometry()

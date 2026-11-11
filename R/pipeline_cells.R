@@ -16,6 +16,7 @@ EXPECTED_COUNTS <- list(
   grid = 1522073,       # cells in 10k_change_calc.gpkg
   evaluated = 1372621,  # after the continent and biome exclusions
   hotspot = 189932,     # production hotspot cells, any service
+  hotspot_abs = 191759, # same rule on absolute change (supplementary set)
   # evaluated cells where each service has a value, and its hotspot cells
   service_cells = c(N_export = 1372621, Sed_export = 1372621, C_Risk = 79473, Pollination = 1372621,
                     Nature_Access = 1354611),

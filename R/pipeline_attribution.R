@@ -133,3 +133,15 @@ write_csv_files <- function(tables, paths) {
   }
   unname(unlist(paths))
 }
+
+# Share of each service's hotspot cells that are also a hotspot of each conversion driver (annex
+# heatmap). hot: one row per hotspot cell with 0/1 service columns (summarise_hotspots()).
+driver_overlap_by_service <- function(hot, flags, services = service_names(SERVICE_AMOUNTS)) {
+  dplyr::bind_rows(lapply(services, function(s) {
+    ids <- hot$grid_fid[hot[[s]] %in% 1]
+    m <- flags[flags$grid_fid %in% ids, ]
+    dplyr::tibble(service = s, driver = names(LC_DRIVERS), n_service_hotspots = length(ids),
+                  n_overlap = vapply(names(LC_DRIVERS), function(d) sum(m[[d]]), numeric(1)),
+                  pct = 100 * n_overlap / length(ids))
+  }))
+}

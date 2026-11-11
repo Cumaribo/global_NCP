@@ -10,11 +10,12 @@
 suppressPackageStartupMessages({ library(sf); library(dplyr); library(here) })
 setwd(here())
 
+source(here::here("R", "paths.R"))
 services <- c("n_export", "sed_export", "c_risk", "pollination", "nature_access")
 cols <- c("grid_fid", "continent", "nev_name", "region_wb", "income_grp", "WWF_biome",
           paste0(services, "_pct_chg"), paste0(services, "_abs_chg"), "GHS_POP_E2020_GLOBE_sum")
 
-g <- st_read("data/processed/10k_change_calc.gpkg",
+g <- st_read(file.path(data_dir(), "processed/10k_change_calc.gpkg"),
              query = sprintf('SELECT %s, geom FROM "10k_change_calc"', paste(cols, collapse = ", ")),
              quiet = TRUE)
 g <- g |> filter(is.na(continent) | !continent %in% c("Antarctica", "Seven seas (Open Ocean)"),
@@ -32,8 +33,8 @@ d <- st_drop_geometry(g) |> select(-continent) |> bind_cols(bb) |>
   rename(pop = GHS_POP_E2020_GLOBE_sum) |>
   mutate(income_grp = sub("^[0-9]\\. ", "", income_grp))
 
-dir.create("data/processed/dashboard", recursive = TRUE, showWarnings = FALSE)
-saveRDS(d, "data/processed/dashboard/grid_dashboard.rds", compress = FALSE)
+dir.create(file.path(data_dir(), "processed/dashboard"), recursive = TRUE, showWarnings = FALSE)
+saveRDS(d, file.path(data_dir(), "processed/dashboard/grid_dashboard.rds"), compress = FALSE)
 message("wrote data/processed/dashboard/grid_dashboard.rds: ", nrow(d), " cells, ",
         format(object.size(d), units = "MB"))
 
@@ -67,12 +68,12 @@ lookup <- function(res) {
 pix <- list(world = lookup(10000), local = lookup(5000))
 
 # country borders for the background, simplified to the 10 km scale
-base <- st_read("data/vector_basedata/cartographic_ee_r264_correspondence.gpkg", quiet = TRUE) |>
+base <- st_read(file.path(data_dir(), "vector_basedata/cartographic_ee_r264_correspondence.gpkg"), quiet = TRUE) |>
   select(nev_name) |> st_make_valid() |>
   # split polygons that cross 180 degrees (e.g. Kiribati), which otherwise draw a band around the globe
   st_wrap_dateline(options = c("WRAPDATELINE=YES", "DATELINEOFFSET=180")) |>
   st_transform("EPSG:8857") |> st_simplify(dTolerance = 2000)
 base <- base[!st_is_empty(base), ]
 
-saveRDS(list(pix = pix, base = base), "data/processed/dashboard/change_map_layers.rds")
+saveRDS(list(pix = pix, base = base), file.path(data_dir(), "processed/dashboard/change_map_layers.rds"))
 message("wrote data/processed/dashboard/change_map_layers.rds")

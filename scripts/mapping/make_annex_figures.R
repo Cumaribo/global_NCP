@@ -1,15 +1,14 @@
 # Annex figures in the paper's current style (full names, WWF orange, no in-figure titles):
-#   - ES hotspot x land cover conversion driver overlap heatmap (production hotspot set, same
-#     driver definition as analysis/attribution_null_model.R)
+#   - ES hotspot x land cover conversion driver overlap heatmap, drawn from
+#     outputs/tables/hotspot_driver_overlap_by_service.csv (built by the targets pipeline)
 #   - KS statistic heatmap, labelled with Cliff's Delta (replaces the separate KS and directionality
 #     figures; the Cliff's Delta values are also the Results table)
 #
 # Usage: Rscript scripts/mapping/make_annex_figures.R [out_root]   (default outputs/plots)
 
-suppressMessages({library(sf); library(dplyr); library(tidyr); library(readr); library(ggplot2); library(here)})
+suppressMessages({library(dplyr); library(tidyr); library(readr); library(ggplot2); library(here)})
 setwd(here())
 source("R/paths.R")
-sf_use_s2(FALSE)
 
 args <- commandArgs(trailingOnly = TRUE)
 out_root <- if (length(args)) args[1] else "outputs/plots"
@@ -21,29 +20,12 @@ base_theme <- theme_minimal(base_size = 10) +
   theme(panel.grid = element_blank(), axis.text = element_text(size = 9))
 
 # --- driver overlap -------------------------------------------------------------------------------
+# Table built by the targets pipeline (driver_overlap target, R/pipeline_attribution.R): share of each
+# service's hotspot cells that are also in the top 5% of a land cover conversion driver.
 drv <- c(Forest_Loss = "Forest loss", Crop_Exp = "Cropland expansion", Urban_Exp = "Urban expansion",
          Grassland_Loss = "Grassland loss", Grassland_Gain = "Grassland gain")
-lc <- st_read(file.path(data_dir(), "processed", "10k_lcc_granular_metrics.gpkg"), quiet = TRUE,
-              query = paste0('SELECT grid_fid, ForestLoss_Loss_Forest_2020_1992 AS Forest_Loss, ',
-                             'Expansion_Gain_Cropland_2020_1992 AS Crop_Exp, Expansion_Gain_Urban_2020_1992 AS Urban_Exp, ',
-                             'GrasslandLoss_Loss_Grassland_2020_1992 AS Grassland_Loss, ',
-                             'GrasslandLoss_Gain_Grassland_2020_1992 AS Grassland_Gain FROM "10k_lcc_granular_metrics"')) |>
-  st_drop_geometry() |>
-  inner_join(read.csv(file.path(data_dir(), "processed", "lc_grid_fid_to_master_fid_crosswalk.csv")) |>
-               filter(valid_match) |> select(lc_grid_fid, master_fid, match_dist_m),
-             by = c("grid_fid" = "lc_grid_fid")) |>
-  select(-grid_fid) |> rename(grid_fid = master_fid) |>
-  group_by(grid_fid) |> slice_min(match_dist_m, n = 1, with_ties = FALSE) |> ungroup()
-for (d in names(drv)) lc[[d]] <- !is.na(lc[[d]]) & lc[[d]] > quantile(lc[[d]], 0.95, na.rm = TRUE)
-es <- st_read(file.path(data_dir(), "processed", "hotspots", "pct", "global", "hotspots_global_pct.gpkg"),
-              query = sprintf('SELECT grid_fid, %s FROM "hotspots_global_pct"', paste(names(services), collapse = ", ")),
-              quiet = TRUE) |> st_drop_geometry()
-ov <- expand_grid(service = names(services), driver = names(drv)) |>
-  rowwise() |>
-  mutate(pct = { ids <- es$grid_fid[es[[service]] %in% 1]
-                 m <- lc[lc$grid_fid %in% ids, ]
-                 100 * sum(m[[driver]]) / length(ids) }) |>
-  ungroup() |>
+ov <- read_csv("outputs/tables/hotspot_driver_overlap_by_service.csv", show_col_types = FALSE) |>
+  select(service, driver, pct) |>
   mutate(service = factor(services[service], levels = rev(services)), driver = factor(drv[driver], levels = drv))
 print(ov |> pivot_wider(names_from = driver, values_from = pct), width = Inf)
 p <- ggplot(ov, aes(driver, service, fill = pct)) +

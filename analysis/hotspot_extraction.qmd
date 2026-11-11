@@ -953,7 +953,11 @@ run_one_hotset <- function(df, value_col, scope,
   if (!is.null(hs$hotspots_sf) && nrow(hs$hotspots_sf) > 0) {
      n_hot <- nrow(hs$hotspots_sf)
 
-     if (file.exists(out_gpkg) && !isTRUE(params$force_export)) {
+     if (is.na(group_col)) {
+       # The global sets (pct and abs) are built by the targets pipeline (_targets.R:
+       # hotspots_gpkg, hotspots_abs_gpkg); this notebook only writes the per-group sets.
+       cat("[DIAGNOSTIC] Global set left to the pipeline (targets::tar_make()): ", out_gpkg, "\n", file = stderr())
+     } else if (file.exists(out_gpkg) && !isTRUE(params$force_export)) {
        cat("[DIAGNOSTIC] Skipping write (file exists): ", out_gpkg, "\n", file = stderr())
      } else {
        if (isTRUE(params$force_export) && file.exists(out_gpkg)) {

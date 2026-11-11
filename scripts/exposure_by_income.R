@@ -11,13 +11,13 @@ source(here("R", "paths.R"))
 
 ls_r <- rast(file.path(data_dir(), "raw", "Beneficiaries", "Landscan", "landscan-global-2023-assets",
                     "landscan-global-2023.tif"))
-union_r <- rast(Sys.glob("data/processed/beneficiaries/run_2026-07-29_5service/*hotspot_count_1plus_beneficiaries/full_raster_extent_union_population.tif"))
+union_r <- rast(Sys.glob(file.path(data_dir(), "processed/beneficiaries/run_2026-07-29_5service/*hotspot_count_1plus_beneficiaries/full_raster_extent_union_population.tif")))
 
-grid <- st_read("data/processed/10k_change_calc.gpkg",
+grid <- st_read(file.path(data_dir(), "processed/10k_change_calc.gpkg"),
                 query = 'SELECT grid_fid, continent, WWF_biome, income_grp, geom FROM "10k_change_calc"', quiet = TRUE)
 grid <- filter(grid, is.na(continent) | !continent %in% c("Antarctica", "Seven seas (Open Ocean)"),
                is.na(WWF_biome) | !WWF_biome %in% c("Lakes", "Rock & Ice"))
-hot <- st_read("data/processed/hotspots/pct/global/hotspots_global_pct.gpkg",
+hot <- st_read(file.path(data_dir(), "processed/hotspots/pct/global/hotspots_global_pct.gpkg"),
                query = 'SELECT grid_fid FROM "hotspots_global_pct"', quiet = TRUE) |> st_drop_geometry()
 
 g4326 <- st_transform(grid, crs(ls_r))

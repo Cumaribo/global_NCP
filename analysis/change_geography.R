@@ -13,18 +13,19 @@
 # Run from the repo root: Rscript analysis/change_geography.R
 
 suppressPackageStartupMessages({library(sf); library(dplyr); library(tidyr); library(readr); library(here)})
+source(here::here("R", "paths.R"))
 source(here("R", "landscapes.R"))
 
 out_dir <- here("outputs", "tables", "change_map_stats")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
-d <- readRDS(here("data", "processed", "dashboard", "grid_dashboard.rds")) |>
+d <- readRDS(file.path(data_dir(), "processed", "dashboard", "grid_dashboard.rds")) |>
   mutate(lon = (xmin + xmax) / 2, lat = (ymin + ymax) / 2)
 
-lcc <- st_read(here("data", "processed", "10k_lcc_granular_metrics.gpkg"),
+lcc <- st_read(file.path(data_dir(), "processed", "10k_lcc_granular_metrics.gpkg"),
                query = paste('SELECT grid_fid, Expansion_Gain_Cropland_2020_1992 AS crop_gain',
                              'FROM "10k_lcc_granular_metrics"'), quiet = TRUE) |> st_drop_geometry()
-cw <- read.csv(here("data", "processed", "lc_grid_fid_to_master_fid_crosswalk.csv"))
+cw <- read.csv(file.path(data_dir(), "processed", "lc_grid_fid_to_master_fid_crosswalk.csv"))
 cw <- cw[cw$valid_match, ]
 lcc$master_fid <- cw$master_fid[match(lcc$grid_fid, cw$lc_grid_fid)]
 lcc <- lcc[!is.na(lcc$master_fid) & !duplicated(lcc$master_fid), c("master_fid", "crop_gain")]

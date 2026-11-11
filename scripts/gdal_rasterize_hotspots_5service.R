@@ -23,17 +23,18 @@
 
 library(sf)
 
-out_dir <- file.path("data", "processed", "hotspots_5service", "rasters_for_rich")
+source(here::here("R", "paths.R"))
+out_dir <- file.path(data_dir(), "processed", "hotspots_5service", "rasters_for_rich")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 sources <- list(
   list(
-    dir_root = file.path("data", "processed", "hotspots"),
+    dir_root = file.path(data_dir(), "processed", "hotspots"),
     filename_fmt = "hotspots_global_%s.gpkg",
     columns = c("hotspot_count", "N_retention", "Sed_retention", "C_Prot_service", "Pollination", "Nature_Access")
   ),
   list(
-    dir_root = file.path("data", "processed", "hotspots_5service"),
+    dir_root = file.path(data_dir(), "processed", "hotspots_5service"),
     filename_fmt = "hotspots_global_5service_%s.gpkg",
     columns = c("count_water", "count_access", "combined_cross")
   )

@@ -12,8 +12,9 @@
 
 suppressPackageStartupMessages({library(terra); library(here)})
 
-out_dir <- here("data", "processed", "native_spc")
-g <- vect(here("data", "processed", "10k_change_calc.gpkg"),
+source(here::here("R", "paths.R"))
+out_dir <- file.path(data_dir(), "processed", "native_spc")
+g <- vect(file.path(data_dir(), "processed", "10k_change_calc.gpkg"),
           query = 'SELECT grid_fid, geom FROM "10k_change_calc"')
 g$grid_fid <- as.numeric(g$grid_fid)   # int64 from the gpkg rasterizes to all-NA
 

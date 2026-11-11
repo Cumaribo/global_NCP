@@ -363,14 +363,12 @@ This heatmap summarizes the Kolmogorov-Smirnov (KS) statistic ($D$) for all serv
 #| echo: false
 
 ks_plot_dir <- KS_CFG$out_dir
-# Clean up previous run outputs in the main KS folder to avoid stale plots
-if (dir.exists(ks_plot_dir)) {
-  unlink(list.files(ks_plot_dir, full.names = TRUE), recursive = TRUE)
-}
+# outputs/plots/ks/ also holds the paper's KS heatmap (scripts/mapping/make_annex_figures.R): do not
+# clear the folder, and write this notebook's own heatmap under a separate name.
 dir.create(ks_plot_dir, recursive = TRUE, showWarnings = FALSE)
 
 # Heatmap
-heat_path <- file.path(ks_plot_dir, "ks_heatmap.png")
+heat_path <- file.path(ks_plot_dir, "ks_heatmap_notebook.png")
 # Hardcoded 8-service list (with ratios) replaced 2026-09-02 -- another independent copy found
 # alongside the include_services fix above; with drop=FALSE this would otherwise force 3 empty
 # columns for the now-untested ratio services. Sourced from R/service_config.R.

@@ -39,19 +39,24 @@ read_service_change <- function(change_calc_path, services = SERVICE_AMOUNTS) {
     dplyr::filter(!is.na(pct_chg))
 }
 
-# One row per (cell, service) hotspot.
-select_hotspots <- function(change, services = SERVICE_AMOUNTS, cutoff = HOTSPOT_CUTOFF) {
+# One row per (cell, service) hotspot: per service, the 5% of cells with the most adverse change in
+# `metric` (pct_chg, the paper's set, or abs_chg). Ties at the cutoff are left out (ties.method =
+# "max"), and cells with no change are never hotspots.
+select_hotspots <- function(change, metric = "pct_chg", services = SERVICE_AMOUNTS,
+                            cutoff = HOTSPOT_CUTOFF) {
   dirs <- hotspot_direction_lists(services, looking_for = "decline")
   change |>
+    dplyr::mutate(value = .data[[metric]]) |>
+    dplyr::filter(!is.na(value)) |>
     dplyr::group_by(service) |>
     dplyr::mutate(
       n_cut = ceiling(dplyr::n() * cutoff),
       worst_rank = ifelse(service %in% dirs$loss_services,
-                          rank(pct_chg, ties.method = "max"),     # steepest decline
-                          rank(-pct_chg, ties.method = "max"))    # steepest increase
+                          rank(value, ties.method = "max"),     # steepest decline
+                          rank(-value, ties.method = "max"))    # steepest increase
     ) |>
     dplyr::ungroup() |>
-    dplyr::filter(worst_rank <= n_cut, pct_chg != 0) |>
+    dplyr::filter(worst_rank <= n_cut, value != 0) |>
     dplyr::select(grid_fid, service)
 }
 

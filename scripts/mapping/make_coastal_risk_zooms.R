@@ -32,7 +32,7 @@ zooms <- tibble::tribble(
 
 # coastal_risk_tnc_esa1992_2020_ch.gpkg is NOT usable: its 2020 column is out of row order
 # relative to 1992 (only ~10% of rows match this file), which makes almost every point "change".
-pts_all <- st_read(here("data", "coastal_risk_tnc_esa1992_2020_20251224_013825.gpkg"),
+pts_all <- st_read(file.path(data_dir(), "coastal_risk_tnc_esa1992_2020_20251224_013825.gpkg"),
                    query = 'SELECT Rt_1992, Rt_2020, geom FROM "coastal_risk_tnc_esa1992_2020_20251224_013825" WHERE Rt_1992 != Rt_2020',
                    quiet = TRUE) |>
   mutate(spc = (Rt_2020 - Rt_1992) / ((abs(Rt_2020) + abs(Rt_1992)) / 2) * 100,

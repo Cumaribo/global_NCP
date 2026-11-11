@@ -105,33 +105,6 @@ options(dplyr.summarise.inform = FALSE)
 ```
 
 
-```{r}
-#| label: cleanup-legacy
-#| echo: false
-#| eval: false
-# 1. Clear summary CSVs
-csvs_to_remove <- c(
-file.path(data_dir(), "processed", "hotspot_area_stats.csv"),
-file.path(data_dir(), "processed", "tables", "hotspot_multiservice_stats.csv"),
-file.path(data_dir(), "processed", "tables", "hotspot_pop_exposure.csv")
-)
-for (f in csvs_to_remove) if (file.exists(f)) file.remove(f)
-
-# 2. Clear intensity plots directory
-intensity_dir <- file.path(out_plots(), paste0("intensity", params$output_suffix))
-if (dir.exists(intensity_dir)) {
-  unlink(list.files(intensity_dir, full.names = TRUE))
-  message("Cleared legacy intensity plots in: ", intensity_dir)
-}
-
-# 3. Clear hotness plots from base plots directory
-old_hotness <- list.files(out_plots(), pattern = "^hotness_.*\\.png$", full.names = TRUE)
-if (length(old_hotness) > 0) {
-  file.remove(old_hotness)
-  message("Removed ", length(old_hotness), " old hotness plots.")
-}
-```
-
 ## Load Data
 
 ```{r}

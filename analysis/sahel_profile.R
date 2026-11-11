@@ -14,16 +14,17 @@
 
 suppressPackageStartupMessages({library(terra); library(sf); library(dplyr); library(tidyr); library(readr); library(here)})
 
-nat <- here("data", "processed", "native_spc")
-d <- readRDS(here("data", "processed", "dashboard", "grid_dashboard.rds")) |> select(grid_fid)
-lcc <- st_read(here("data", "processed", "10k_lcc_granular_metrics.gpkg"),
+source(here::here("R", "paths.R"))
+nat <- file.path(data_dir(), "processed", "native_spc")
+d <- readRDS(file.path(data_dir(), "processed", "dashboard", "grid_dashboard.rds")) |> select(grid_fid)
+lcc <- st_read(file.path(data_dir(), "processed", "10k_lcc_granular_metrics.gpkg"),
                query = paste('SELECT grid_fid, Expansion_Gain_Cropland_2020_1992 AS crop_gain',
                              'FROM "10k_lcc_granular_metrics"'), quiet = TRUE) |> st_drop_geometry()
-lco <- st_read(here("data", "processed", "10k_lcc_metrics.gpkg"),
+lco <- st_read(file.path(data_dir(), "processed", "10k_lcc_metrics.gpkg"),
                query = 'SELECT grid_fid, Gain_Overall_2020_1992 AS lc_gain, Loss_Overall_2020_1992 AS lc_loss FROM "10k_lcc_metrics"',
                quiet = TRUE) |> st_drop_geometry()
 lcc <- full_join(lcc, lco, by = "grid_fid")
-cw <- read.csv(here("data", "processed", "lc_grid_fid_to_master_fid_crosswalk.csv")); cw <- cw[cw$valid_match, ]
+cw <- read.csv(file.path(data_dir(), "processed", "lc_grid_fid_to_master_fid_crosswalk.csv")); cw <- cw[cw$valid_match, ]
 lcc$master_fid <- cw$master_fid[match(lcc$grid_fid, cw$lc_grid_fid)]
 lcc <- lcc[!is.na(lcc$master_fid) & !duplicated(lcc$master_fid), ] |> select(-grid_fid)
 attrs <- d |> left_join(lcc, by = c("grid_fid" = "master_fid"))
@@ -57,12 +58,12 @@ print(out |> select(service, band, pct_strong_adverse, pct_strong_favourable) |>
 g_cols <- c("GrasslandLoss_Gain_Grassland_2020_1992", "GrasslandLoss_Loss_Grassland_2020_1992",
             "ForestLoss_Loss_Forest_2020_1992", "ForestLoss_Gain_Forest_2020_1992",
             "Expansion_Gain_Cropland_2020_1992")
-gr <- st_read(here("data", "processed", "10k_lcc_granular_metrics.gpkg"),
+gr <- st_read(file.path(data_dir(), "processed", "10k_lcc_granular_metrics.gpkg"),
               query = sprintf('SELECT grid_fid, %s FROM "10k_lcc_granular_metrics"', paste(g_cols, collapse = ", ")),
               quiet = TRUE) |> st_drop_geometry()
 gr$master_fid <- cw$master_fid[match(gr$grid_fid, cw$lc_grid_fid)]
 gr <- gr[!is.na(gr$master_fid) & !duplicated(gr$master_fid), ] |> select(-grid_fid)
-bands <- readRDS(here("data", "processed", "dashboard", "grid_dashboard.rds")) |>
+bands <- readRDS(file.path(data_dir(), "processed", "dashboard", "grid_dashboard.rds")) |>
   mutate(lon = (xmin + xmax) / 2, lat = (ymin + ymax) / 2) |>
   filter(lon > -17, lon < 40, lat > 4, lat < 22) |>
   inner_join(gr, by = c("grid_fid" = "master_fid")) |>

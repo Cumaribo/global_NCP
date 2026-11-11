@@ -23,7 +23,7 @@ landscan <- file.path(data_dir(), "raw", "Beneficiaries", "Landscan", "landscan-
                     "landscan-global-2023.tif")
 suppressMessages({library(terra); library(exactextractr)})
 ls_r <- rast(landscan)
-hot_geom <- st_read("data/processed/hotspots/pct/global/hotspots_global_pct.gpkg", quiet = TRUE)[, c("grid_fid", "hotspot_count")]
+hot_geom <- st_read(file.path(data_dir(), "processed/hotspots/pct/global/hotspots_global_pct.gpkg"), quiet = TRUE)[, c("grid_fid", "hotspot_count")]
 hot <- st_drop_geometry(hot_geom) |>
   mutate(pop = exact_extract(ls_r, st_transform(hot_geom, crs(ls_r)), "sum", progress = FALSE))
 world_pop <- global(ls_r, "sum", na.rm = TRUE)[1, 1]
@@ -33,7 +33,7 @@ local <- tibble(level = names(levels_k),
                 local = vapply(levels_k, function(k) sum(hot$pop[hot$hotspot_count >= k], na.rm = TRUE), numeric(1)),
                 cells = vapply(levels_k, function(k) sum(hot$hotspot_count >= k), numeric(1)))
 
-run_dir <- "data/processed/beneficiaries/run_2026-07-29_5service"
+run_dir <- file.path(data_dir(), "processed/beneficiaries/run_2026-07-29_5service")
 conn <- lapply(1:4, function(k) {
   f <- Sys.glob(file.path(run_dir, sprintf("*hotspot_count_%dplus_beneficiaries", k), "*.csv"))
   stopifnot(length(f) == 1)
