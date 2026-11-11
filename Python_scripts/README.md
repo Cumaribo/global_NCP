@@ -15,35 +15,23 @@ Run in this order when processing new data (e.g. adding a new year):
 | `summary_pipeline_landgrid.py` | **Main extraction pipeline** — runs `exactextract` zonal statistics for all ES and socioeconomic rasters against the 10km grid. Config: `analysis_configs/services_slim.yaml` |
 | `calculate_bitemporal_change.py` | Computes absolute difference and Symmetric Percentage Change (SPC) for all service pairs (1992 vs 2020) |
 | `calculate_ratios.py` | Computes ratio variables from raw extracted columns |
-| `extraction_script.py` | Extracts population exposure for downstream/travel-time beneficiary masks by hotspot overlap category |
+| `extraction_script.py` | Population in the downstream and travel-time beneficiary masks by hotspot overlap category |
 
-## Supporting Tools
-
-| Script | What it does |
-|:---|:---|
-| `batch_raster_diff.py` | Batch raster differencing across all service rasters (used for Path C validation) |
-| `reproject_vector.py` | Reprojects a vector file to a target CRS |
-| `msk_zeros_diff.py` | Masks zero-value pixels in difference rasters — used for Pollination to exclude pixels outside the valid agricultural mask |
-
-## Validation and Diagnostics
+## Other steps
 
 | Script | What it does |
 |:---|:---|
-| `verify_grid_area.py` | Confirms all grid cells have exactly 100 km² area after reprojection |
-| `diagnose_grid.py` | Checks for invalid/problematic geometries in the master grid |
-| `list_gpkg_columns.py` | Prints column names of a GeoPackage without loading the full file into memory — useful for inspecting large GPKGs quickly |
-| `extract_book_data_fills.py` | Reads analysis outputs (CSVs, GPKGs) and extracts key numbers (hotspot counts, population exposure, KS results) for filling in book/paper placeholders |
+| `run_calculate_bitemporal_change.py` | Entry point for the change step in Python (`calculate_bitemporal_change_functions.py`, `_tasks.py`; tests in `Python_scripts_tests/`) |
+| `zonal_extract_beneficiary_masks.py` | Summarizes the serviceshed (beneficiary) masks on the 10 km grid |
+| `rerun_n_export_path_a.py`, `rerun_n_ret_ratio_path_a.py` | The 2026-10 nitrogen reruns of the Path A group summaries |
+| `batch_raster_diff.py` | Batch raster differencing across the service rasters (Path A and C checks) |
+| `verify_grid_area.py` | Confirms every grid cell is 100 km² after reprojection |
 
 ## Archive
 
-`archive/python/` (repo root) contains scripts that are no longer active:
-
-| Script | Reason archived |
-|:---|:---|
-| `summary_pipeline_rasterzones.py` | Deprecated — rasterized extraction approach abandoned after geometry issues; `summary_pipeline_landgrid.py` (vector approach) is the active pipeline |
-| `summarize_cp_points_grid.py` | Non-functional — early attempt to spatially join coastal points to the grid; superseded by `rasterize_coastal.py` |
-| `temp_nature_access_diff.py` | One-off — hardcoded remote paths; superseded by `batch_raster_diff.py` |
-| `check_valid_geometries.py` | One-off geometry validation run during grid preparation |
+Superseded scripts are in `archive/python/`, `archive/Python_scripts/` and `archive/inst/python/`
+(older copies of these scripts, grid diagnostics, a column lister, and `extract_book_data_fills.py`,
+which filled book placeholders from the June outputs).
 
 ## Coastal Protection Pipeline Note
 

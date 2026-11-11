@@ -57,7 +57,7 @@ analysis already used — everything is internally consistent, no rework needed.
 
 **Flagged stale 2026-09-09, not re-verified**: these are the pre-reversal (Jul 28) numbers. After
 the Sept 2026-09-02/03 retention-detour-and-reversal, the confirmed current total is **189,932**
-(`docs/pipeline_reference.md` row E2/E5), a 5-cell difference from the 189,927 below. The
+(`archive/docs/pipeline_reference.md` row E2/E5), a 5-cell difference from the 189,927 below. The
 water-overlap/access-overlap/combined-cross sub-splits have **not** been independently re-run
 against the reverted grid — treat them as approximate until they are.
 

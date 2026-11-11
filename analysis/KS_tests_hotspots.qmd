@@ -164,7 +164,7 @@ KS_CFG <- list(
   threshold_mode = "percent",
   rule_mode      = "vectors",
   # Sourced from R/service_config.R (2026-09-01) instead of hardcoded -- this file previously
-  # carried its own independent, unsynced copy (fixed 2026-08-31, see docs/pipeline_reference.md
+  # carried its own independent, unsynced copy (fixed 2026-08-31, see archive/docs/pipeline_reference.md
   # B7 for the full incident and why this centralization exists).
   #
   # loss_services controls two DIFFERENT things at once here, per extract_hotspots()'s actual

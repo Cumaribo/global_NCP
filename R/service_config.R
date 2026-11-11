@@ -14,7 +14,7 @@
 # analysis/KS_tests_hotspots.qmd, and two scripts/mapping/*.R files. Three of those
 # had silently drifted to the old export/risk names by the time this was found -- each
 # rendered clean while computing on stale data, caught only because output *content*
-# was spot-checked, not just exit codes. See docs/pipeline_reference.md (row B7) and
+# was spot-checked, not just exit codes. See archive/docs/pipeline_reference.md (row B7) and
 # the memory note in project_pipeline_flexibility.md for the full incident writeup.
 # That failure mode -- not "the 5-service redesign" specifically -- is what this file
 # exists to prevent, for this and every future service-set change.

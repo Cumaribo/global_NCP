@@ -30,7 +30,10 @@ Suggests:
     rmarkdown,
     arrow,
     fst,
-    ragg
+    ragg,
+    targets (>= 1.8.0),
+    qs2,
+    visNetwork
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 BugReports: https://github.com/springinnovate/global_NCP.git/issues

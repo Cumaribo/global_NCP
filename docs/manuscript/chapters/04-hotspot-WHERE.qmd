@@ -87,7 +87,7 @@ Direction of change differs by service: negative SPC = declining provision (wors
 :::
 
 ::: {.callout-note style="font-size: 0.85em;"}
-**Updated 2026-09-08**: this used to be split into three parallel tabs per grouping (volumetric/coastal/retention-ratio services) — dropped as part of the B8 pipeline consolidation (`docs/pipeline_reference.md` row B8) once all 5 hotspot-defining services became benefit-framed and each facet already uses `free_y`, so no information was lost by consolidating. The three-way split files (`boxplots_{volumetric,coastal,ratios}_pct.png`) still exist on disk but are orphaned pre-consolidation output — the single `boxplots_pct.png` per grouping below is the current, correct asset.
+**Updated 2026-09-08**: this used to be split into three parallel tabs per grouping (volumetric/coastal/retention-ratio services) — dropped as part of the B8 pipeline consolidation (`archive/docs/pipeline_reference.md` row B8) once all 5 hotspot-defining services became benefit-framed and each facet already uses `free_y`, so no information was lost by consolidating. The three-way split files (`boxplots_{volumetric,coastal,ratios}_pct.png`) still exist on disk but are orphaned pre-consolidation output — the single `boxplots_pct.png` per grouping below is the current, correct asset.
 :::
 
 ::: {.panel-tabset}

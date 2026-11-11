@@ -5,7 +5,7 @@
 #' canonical source ("All scripts should source this variable") -- it drifted to the old
 #' export/risk names anyway, and because this runs at devtools::load_all() time (before
 #' any qmd chunk), it silently shadowed at least one qmd's own defensive
-#' `if (!exists("svc_order"))` fix-on-render guard. See docs/pipeline_reference.md (B7)
+#' `if (!exists("svc_order"))` fix-on-render guard. See archive/docs/pipeline_reference.md (B7)
 #' and R/service_config.R's header for the full incident.
 #'
 #' Example usage:

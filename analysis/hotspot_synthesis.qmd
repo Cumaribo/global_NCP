@@ -205,7 +205,7 @@ HOTS_CFG <- list(
   # carried its own separate, unsynced copy still on the old export/risk names, fixed 2026-08-31
   # after the regenerated hotspot_area_stats.csv came back showing the stale service set; now
   # pulls from the single shared definition to prevent that class of drift recurring (see
-  # docs/pipeline_reference.md B7).
+  # archive/docs/pipeline_reference.md B7).
   loss = hotspot_direction_lists(looking_for = "decline")$loss_services,
   gain = hotspot_direction_lists(looking_for = "decline")$gain_services,
   groupings = c("income_grp", "region_wb", "WWF_biome", "nev_name"),

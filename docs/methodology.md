@@ -259,7 +259,7 @@ Running 25 tests at once (5 services × 5 covariates) means roughly 1 would appe
 > **Updated 2026-09-07**: this was 8 services / 40 tests / 39 significant / "Coastal Risk Reduction
 > Ratio" in earlier versions of this section — stale since the 5-service redesign dropped the 3 ratio
 > services from the hotspot-defining set (they're secondary context only now). Current numbers per
-> `docs/pipeline_reference.md` row B4.
+> `archive/docs/pipeline_reference.md` row B4.
 
 ### Population Exposure and the Serviceshed Multiplier Effect
 To assess the human impact of ecosystem service hotspots, the pipeline quantifies both direct and indirect population exposure, establishing a "Serviceshed Multiplier Effect."
@@ -348,8 +348,8 @@ Instead of simple "Net Change" (which masks simultaneous loss and gain), we use 
 These metrics are aggregated to the 100 sq km master grid and overlaid with ES hotspots to quantify the **"Attribution Gap"**.
 
 > **Numbers below current as of 2026-09-03** (post-reversal rerun of `scripts/compute_attribution_true_union.R`,
-> see `docs/pipeline_reference.md` row B5). This section has been through two prior corrections: a stale
-> 24%/76% split (grid-identity bug, see `analysis/WORKLOG.md`'s 2026-07-07/2026-07-08 entries), then a
+> see `archive/docs/pipeline_reference.md` row B5). This section has been through two prior corrections: a stale
+> 24%/76% split (grid-identity bug, see `docs/runbook.md`, Pitfalls), then a
 > 34.5%/65.5% split computed under the 5-service export/risk definition before the brief 2026-08-28 to
 > 09-02 retention/protection detour and its 2026-09-03 reversal back to export/risk. Verify against the
 > current paper (`docs/manuscript/paper_draft_5service.qmd`) before citing if this file is more than a

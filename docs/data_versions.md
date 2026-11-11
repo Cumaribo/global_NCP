@@ -39,11 +39,9 @@ Moved (nothing deleted). Each folder has a README with what it was and what repl
 | Old prevalence tables | `data/archive/superseded/tables/` |
 
 Still pointing at archived files (update or retire): book chapters 02 and 06,
-`scripts/mapping/make_annex_figures.R`, `scripts/audit_claims.R`,
-`Python_scripts/extract_book_data_fills.py`, `scripts/mapping/make_paper_supplement_maps.py` (May
-`service_rasters`, so the July supplement PDF is stale), `scripts/mapping/make_5service_overlap_*.R`
-and `scripts/extract_hotspots.R` (retention-era `hotspots_5service`), `analysis/hotspot_synthesis.qmd`
-(`pop_exposure_*` from the June `tables/hotspot_pop_exposure.csv`).
+`scripts/audit_claims.R`, `analysis/hotspot_synthesis.qmd` (`pop_exposure_*` from the June
+`tables/hotspot_pop_exposure.csv`). The other scripts that read superseded files are in
+`archive/scripts/` and `archive/Python_scripts/` (the July supplement PDF they made is stale).
 
 ## To check before deciding
 
@@ -63,4 +61,4 @@ Colombia work to the personal repo). For each: grep the scripts and qmds for the
    run or definition produced it, what replaced it, and why it is kept.
 3. Rename the current beneficiary run to a name that says what it is (e.g.
    `data/processed/beneficiaries/run_2026-07-29_5service/`) and update the scripts that read it.
-4. Rerun `analysis/verify_cell_universe.R` and the exposure scripts to confirm nothing broke.
+4. Run `targets::tar_make()` (its count checks) and the exposure scripts to confirm nothing broke.

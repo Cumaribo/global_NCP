@@ -7,7 +7,7 @@
 # Rewritten 2026-09-01 -- the previous version of this script pointed at a stale
 # July 28 file (data/processed/hotspots_5service/, old water/access beneficiary
 # categories, old export/risk service names) that had nothing to do with the current
-# retention/protection redesign; see docs/pipeline_reference.md row B2 for that
+# retention/protection redesign; see archive/docs/pipeline_reference.md row B2 for that
 # incident.
 #
 # Two source files, per user decision 2026-09-01 (confirmed against the actual shared

@@ -10,7 +10,7 @@ Decline is **geographically concentrated**:
 - **Latin America** (1.58×) and **East Asia & Pacific** (1.21×) show the highest disproportionate burden
 - **Lower-middle income countries** hold the highest share of hotspots relative to their land area — roughly 1.8 times the share held by high-income OECD countries
 - **Mangroves** (roughly 4.5 times more hotspot area than their global extent would predict) and **Tropical & Subtropical Moist Broadleaf Forest** (roughly 2 times, the next-highest biome) show rapid service decline
-- **Specific countries** (e.g., South Korea, Malaysia, Guatemala, Jamaica) show markedly higher hotspot concentrations than expected by chance — exact current per-country ratios not yet re-verified against the reverted dataset, see `docs/pipeline_reference.md`.
+- **Specific countries** (e.g., South Korea, Malaysia, Guatemala, Jamaica) show markedly higher hotspot concentrations than expected by chance — exact current per-country ratios not yet re-verified against the reverted dataset, see `archive/docs/pipeline_reference.md`.
 
 **Actionable implication**: Geographic prioritization is critical. Conservation resources allocated to hotspot regions yield highest impact.
 

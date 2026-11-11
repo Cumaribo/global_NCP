@@ -21,7 +21,7 @@ pipeline, both required for this specific input:
 2. summary_pipeline_landgrid.py's zonal_stats() falls back to a purely
    positional fid (`gdf.index + 1`) whenever the input vector lacks a column
    literally named "fid" -- the same failure class flagged in
-   analysis/WORKLOG.md (2026-07-28 entry, `landgrid_1_clean_enriched_4326.gpkg`
+   docs/runbook.md (Pitfalls, grid cell identifiers; `landgrid_1_clean_enriched_4326.gpkg`
    has no real ID column). To avoid it, this script targets
    `data/processed/10k_change_calc.gpkg` directly (has a real `grid_fid`
    column, already verified against the canonical hotspot outputs) and keeps

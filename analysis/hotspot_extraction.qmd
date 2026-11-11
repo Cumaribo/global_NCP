@@ -161,14 +161,14 @@ if (!exists("svc_order", inherits = TRUE)) {
   # Sourced from R/service_config.R (2026-09-01) -- was hardcoded to the old export/risk
   # names and never even included the current retention/protection amounts (a 4th
   # independent stale copy found while doing the config-centralization pass, see
-  # docs/pipeline_reference.md B7). 5 amounts + 3 ratios, legacy export/risk excluded
+  # archive/docs/pipeline_reference.md B7). 5 amounts + 3 ratios, legacy export/risk excluded
   # per the paper's decision that those are never reported directly.
   svc_order <- c(service_names(), ratio_names())
 }
 if (!exists("canonical_lookup", inherits = TRUE)) {
   # Sourced from R/service_config.R (loaded via devtools::load_all() above) --
   # single source of truth, see that file's header for why this used to be a local
-  # copy here and drifted silently (2026-08-31 incident, docs/pipeline_reference.md B7).
+  # copy here and drifted silently (2026-08-31 incident, archive/docs/pipeline_reference.md B7).
   canonical_lookup <- service_canonical_lookup()
 }
 ```
@@ -1135,7 +1135,7 @@ if ("income_grp" %in% names(plt_long)) {
 
 # Consolidated 2026-09-01 (user decision): the previous volumetric/ratio/coastal 3-way
 # split (a) had drifted to the old export/risk names independently of every other
-# instance fixed this session (see docs/pipeline_reference.md B7), and (b) was no longer
+# instance fixed this session (see archive/docs/pipeline_reference.md B7), and (b) was no longer
 # a meaningful distinction now that all 5 hotspot-defining services are benefit-framed
 # amounts -- the split existed to keep wildly different units off a shared y-axis, but
 # each facet panel below already uses its own free_y scale, so one unified chart loses
@@ -1165,20 +1165,9 @@ if (length(missing_groupings)) {
 groupings <- intersect(groupings, names(plt_long))
 cat("[DIAGNOSTIC] make-hotspot-boxplots groupings to process: ", if (length(groupings)) paste(groupings, collapse = ", ") else "none", "\n", file=stderr())
 
-# Plotting logic centralized 2026-09-02 into scripts/mapping/make_hotspot_boxplots.R -- this
-# document's own render is slow (the long per-country export loop below), so any pure styling
-# change to these figures used to require a full re-render just to see it. That script can now
-# also be run standalone and fast via scripts/mapping/run_hotspot_boxplots.R (reads this same
-# plt_long via its cached plt_long.rds). Single source of truth, not a second copy to drift --
-# see docs/runbook.md's service-config-drift section for why that risk is real on this project.
-source(here::here("scripts", "mapping", "make_hotspot_boxplots.R"))
-generate_hotspot_boxplots(
-  plt_long,
-  groupings     = groupings,
-  pct_cutoff    = HOTS_CFG$pct_cutoff,
-  loss_services = HOTS_CFG$loss,
-  all_services  = all_boxplot_services
-)
+# The within-hotspot boxplots (outputs/plots/boxplots_unified/) are built by the targets pipeline
+# (_targets.R: summary_figs, scripts/mapping/make_hotspot_summary_figures.R). This notebook only
+# displays them; the older script that drew them here wrote the same files and is archived.
 
 ```
 

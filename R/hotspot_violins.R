@@ -31,7 +31,7 @@ run_hotspot_boxplots_by <- function(
 
   # Derived from R/service_config.R (2026-09-01) -- was hardcoded to the old export/risk
   # names, one of several independent drifted copies found this session (see
-  # docs/pipeline_reference.md B7).
+  # archive/docs/pipeline_reference.md B7).
   canonical_order <- c(service_names(), ratio_names())
   # Use canonical order for svc_order if not provided
   if (is.null(svc_order)) {

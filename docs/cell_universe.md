@@ -1,6 +1,7 @@
 # Cell universe: which cells every number is computed on
 
-Settled 2026-10-07. Checked by `analysis/verify_cell_universe.R` (stops on any mismatch). Use these
+Settled 2026-10-07. Checked on every pipeline run (`EXPECTED_COUNTS` in `R/pipeline_cells.R`;
+`targets::tar_make()` stops on any mismatch). Use these
 counts and denominators everywhere (paper, book, deck, figures); do not re-derive them by hand.
 
 ## Counts

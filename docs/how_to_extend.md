@@ -46,8 +46,9 @@ by geometry, keyed on the master `grid_fid` (see the pitfalls below).
    (`"high"` if an increase is favorable). Every R consumer reads this file. Do not type service
    names into scripts; scripts that need a display order assert it matches this file.
 2. **Path B:** add the raster to the relevant `analysis_configs/*.yaml`, confirm the file exists,
-   rerun the Docker zonal extraction (runbook Step 0), then `analysis/process_data.qmd` and the
-   downstream notebooks (runbook "Partial re-runs" table says which).
+   rerun the Docker zonal extraction (runbook, "Zonal extraction"), then
+   `analysis/process_data.qmd` and `targets::tar_make()`; `docs/workflow.md` ("What to rerun") lists
+   the steps outside the pipeline.
 3. **Path A:** compute the 2020 minus 1992 change, convert volumetric quantities to per hectare
    before zonal stats (`zonal_stats_toolkit/convert_to_ha.py`; not ratios, indices, coastal risk
    or nature access), then run the toolkit. `compare_and_plot_changes.R` keeps its own
@@ -61,10 +62,13 @@ by geometry, keyed on the master `grid_fid` (see the pitfalls below).
 ## 3. Change the change metric or the hotspot threshold
 
 Hotspots are the top or bottom 5% of cells by SPC per service, in the direction that means
-decline. The threshold and directions are set in `HOTS_CFG` in `analysis/hotspot_extraction.qmd`
-(directions come from `R/service_config.R`). Both SPC and absolute change are computed for every
-cell (`pct_chg`, `abs_chg`), and hotspots are exported for both (`data/processed/hotspots/pct/`,
-`.../abs/`). After a threshold change, rerun runbook steps 2, 3 and 5.
+decline. The threshold is `HOTSPOT_CUTOFF` in `R/pipeline_hotspots.R` and the directions come
+from `R/service_config.R`. Both SPC and absolute change are computed for every cell (`pct_chg`,
+`abs_chg`); `select_hotspots()` takes the metric as an argument, and the pipeline builds the global
+sets for both (`data/processed/hotspots/pct/global/`, `.../abs/global/`). After a threshold change,
+update `EXPECTED_COUNTS` in `R/pipeline_cells.R` and run `targets::tar_make()`. The per-group sets
+from `analysis/hotspot_extraction.qmd` use the notebook's own `HOTS_CFG$pct_cutoff`; change it there
+too.
 
 The choice matters: ranking by absolute change instead of SPC keeps only about half of the
 hotspot cells (paper Methods, "Hotspot Identification", and the Annex table on hotspot
@@ -72,15 +76,17 @@ sensitivity). Report which metric a result uses.
 
 ## 4. Test whether two patterns co-occur beyond chance
 
-`scripts/compute_attribution_true_union.R` computes the overlap between ES hotspots and land
-cover conversion hotspots, per driver and for their union, with risk and odds ratios.
-`analysis/attribution_null_model.R` compares that overlap with a stratified null model: ES hotspots
+The pipeline's attribution steps (`R/pipeline_attribution.R`) compute the overlap between ES
+hotspots and land cover conversion hotspots, per driver and for their union, with risk and odds
+ratios (`attribution_tables()`), and compare it with a stratified null model
+(`attribution_null_model()`): ES hotspots
 placed at random within latitude-longitude blocks (whole grid, 10°, 5°, 2°, 1°, 0.5°), keeping each
 block's counts. The observed / expected ratio shows how much co-occurrence survives once shared
 broad geography is held fixed.
 
-To test a different pair of layers (a new driver, a socioeconomic layer, protected areas), copy
-the null model script and replace the two cell sets; the block logic does not change. Read the
+To test a different pair of layers (a new driver, a socioeconomic layer, protected areas), give
+`attribution_null_model()` the flag columns as an argument (it currently takes the union of the land
+cover drivers) and add a target for the new pair; the block logic does not change. Read the
 ratios, not significance: cells are spatially autocorrelated, so per-cell tests are overconfident.
 
 ## 5. Change the spatial scale
