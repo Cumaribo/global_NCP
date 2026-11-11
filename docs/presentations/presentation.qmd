@@ -161,7 +161,7 @@ Which populations live in or depend on the places where services declined most?
 - Examples later in the talk: relative and absolute change pick different leading biomes (WHAT); SPC and absolute hotspots overlap 32-57% depending on the service (WHERE); prevalence and severity point to different places (WHERE).
 - If asked about reuse: Colombia (2026), the same hotspot and prevalence machinery, run at country scale with biome groupings and a critical-asset overlay, for the WWF Colombia / ECLAC work.
 - Global scope is an implementation choice, not an architectural constraint.
-- Services: coastal risk comes as shoreline points, not a raster; its points are summarized onto the grid by a separate step (`summarize_cp_points_grid.py`) before joining the rest of the pipeline.
+- Services: coastal risk comes as shoreline points, not a raster; its points are rasterized (`rasterize_coastal.py`) and then summarized on the grid like the other services; its change maps use the points themselves.
 - Dates: ESA CCI land cover is yearly from 1992 to 2020, so a time series is possible; it needs a model run per year, which is the costly part.
 - The "test + effect size" bullet is explained on the Statistical Analysis slide in Methods.
 - Screenshot: the change explorer, where the same choices are controls; shown in Conclusions.
@@ -486,32 +486,71 @@ With up to ~68,000 cells per group almost any difference is significant, so δ c
 
 ### Relative change (SPC)
 
-![](images/global_change_5panel_en_tight.png){height="500px" fig-align="center"}
+![](../../outputs/plots/maps/global_change_native_spc.png){height="560px" fig-align="center"}
 
 ### Absolute change
 
-![](images/global_change_5panel_abs_en_tight.png){height="500px" fig-align="center"}
+![](../../outputs/plots/maps/global_change_native_abs.png){height="560px" fig-align="center"}
 
 ### Side by side
 
 ::: {.columns .tight-maps}
 ::: {.column width="50%"}
-![Absolute change, native units](images/global_change_5panel_abs_en_tight.png){width="100%"}
+![Absolute change, native units](../../outputs/plots/maps/global_change_native_abs.png){width="100%"}
 :::
 ::: {.column width="50%"}
-![Relative change (SPC)](images/global_change_5panel_en_tight.png){width="100%"}
+![Relative change (SPC)](../../outputs/plots/maps/global_change_native_spc.png){width="100%"}
 :::
 :::
 
 :::
 
 ::: {.small-note}
-Change per 10 km cell.
+Change on the native pixels (300 m; 2 km for nature access), shown as adverse or favourable for each service.
 :::
 
 ::: {.notes}
-- Path B, native 10 km grid, before any hotspot threshold. Deck copies of the paper's two figures with the white space between panels removed (images/*_tight.png). Coastal risk is too thin to see at this scale; it gets its own slide.
+- Before any hotspot threshold: the change itself, on the model pixels, not on the 10 km grid. These are the paper's Figure 1 (SPC) and its Supplement counterpart (absolute change). Nitrogen and sediment export were modelled only south of 60°N. Coastal risk is too thin to see at this scale; it gets its own slide.
+- Colours read as adverse or favourable for each service, not as up or down: an increase is adverse for the exports, a decrease for pollination and nature access.
 - SPC flags fast, disproportionate change against each place's own baseline; absolute change flags where the most material moved. The paper uses SPC as the main measure (Methods) and absolute change as a check.
+- How much changed: provision changed by 1% or more on 3% of the land for nature access, 5% for pollination, 16% for nitrogen export and 36% for sediment export. Strong adverse change (SPC of 20% or more) covered 2% of the land for nature access and pollination, 5% for nitrogen export and 7% for sediment export.
+:::
+
+---
+
+## WHAT: Where Strong Change Concentrates
+
+::: {.columns style="font-size: 0.6em; align-items: center;"}
+::: {.column width="52%"}
+
+**Adverse change is most widespread where cropland expanded into tropical forest and savanna**
+
+- Southern and eastern Amazon, from Rondônia and Mato Grosso to Pará: among the top five areas for all four land services
+- Sumatra; the Argentine Chaco; southeastern China and mainland Southeast Asia for some services
+
+**Favourable change concentrates south of the Sahara**
+
+- From Mali and Niger to Nigeria, among the top five for all four services
+
+**Both directions side by side**
+
+- Sumatra: pollination fell strongly on 19% of the land and rose on 16%
+- Strongest nature access loss: northern Kazakhstan, outside the tropics
+
+:::
+::: {.column width="48%"}
+
+![Areas of about 445 × 445 km: adverse change (A–D), favourable change (E), strongest nature access loss (F).](../../outputs/plots/maps/native_change_insets.png){height="640px" fig-align="center"}
+
+:::
+:::
+
+::: {.notes}
+- Areas are ranked by the share of their land with strong change (SPC of 20% or more), on 4° × 4° windows at least 8° apart (paper Supplement, "Geography of Change"; outputs/tables/change_map_stats_native/inset_candidates.csv).
+- Amazon arc: sediment export rose by 20% or more on up to 47% of an area's land. Chaco: 32% (nitrogen) and 47% (sediment).
+- South of the Sahara, two patterns from south to north. Between about 8°N and 12°N, where cropland expanded most in Africa, change runs both ways (nitrogen export fell strongly on 11-20% of the land and rose on 6-9%). Between 15°N and 18°N, the line visible on the global map, nitrogen export rose and sediment export fell on 12-17% of the land; cropland barely expanded there, but grassland did (3-7% of the land per degree of latitude).
+- If asked about that 15-18°N line: it coincides with the largest grassland gain in the ESA CCI record along the belt. Whether it reflects re-greening or a reclassification in the land cover record is open, as is whether the climate inputs differ between the 1992 and 2020 runs.
+- Pollination change is concentrated in Europe & Central Asia: a third of the land with strong losses (33%) and gains (31%) on 21% of the evaluated area.
 :::
 
 ---
@@ -763,7 +802,7 @@ Hotspots ranked by relative change (SPC) vs absolute change, each the 5% most ad
 - Source: scripts/mapping/make_deck_metric_overlap.R -> outputs/tables/hotspot_metric_overlap_profile.csv.
 :::
 
-# WHO: Inequality, Not Just Poverty {background-color="#007930"}
+# WHO: Lower-Income and More Unequal Countries {background-color="#007930"}
 
 ## WHO: The Same Hotspots, Grouped by Income {.tight-figs}
 
@@ -804,13 +843,16 @@ Hotspots ranked by relative change (SPC) vs absolute change, each the 5% most ad
 Hotspots are more populated and higher-GDP than typical cells (δ +0.52 to +0.64, a large difference). Because this holds everywhere, it does not tell services apart.
 
 ### Land-based services
-Hotspots sit in more unequal places (Gini δ +0.22 to +0.30, smaller but consistent across the four); HDI barely differs (δ −0.01 to −0.08).
+Hotspots sit in more unequal regions (Gini δ +0.22 to +0.30, smaller but consistent across the four); HDI barely differs (δ −0.01 to −0.08).
 
 :::
 ::: {.column width="50%"}
 
 ### Coastal risk
-Higher HDI (δ +0.29), small Gini rise (+0.08), yet over-represented on low-income coasts.
+Higher HDI (δ +0.29), small Gini rise (+0.07), yet over-represented on low-income coasts.
+
+### Between countries, not within
+For the land services the Gini difference disappears within countries (−0.18 to +0.01): it comes from *which countries* hold the hotspots.
 
 :::
 :::
@@ -819,7 +861,10 @@ Higher HDI (δ +0.29), small Gini rise (+0.08), yet over-represented on low-inco
 - This is where the KS tests and Cliff's δ from Methods pay off: they are the evidence for "what kind of places are hotspots". Each cell of the heatmap compares hotspot cells with typical (stable) cells of the same service for one variable.
 - Reading δ: compare a random hotspot cell with a random typical cell; δ is how much more often the hotspot cell is the higher one than the lower one. Gini +0.25: the hotspot cell is the more unequal one about 25 percentage points more often than the reverse. Population +0.6: 60 points more often.
 - So the inequality signal is real but smaller than population and GDP (by the usual rule of thumb for δ, about 0.15-0.33 counts as small and above ~0.47 as large). Its value is that it differs between services, while population and GDP do not.
-- This is the slide to open up. Inequality within places, not average development, is what distinguishes where land-based services decline most.
+- This is the slide to open up. Pooled, inequality is what separates the land-based services from coastal risk. Compared within each country, the difference disappears (−0.18 to +0.01; within World Bank regions it shrinks to −0.02 to +0.20). So land-service hotspots are concentrated in countries with high inequality, not in the more unequal regions of a given country.
+- Above all Latin America & Caribbean, the region with the highest sub-national Gini: it holds 21-39% of the land-service hotspots against 8-14% of background cells (paper Supplement, stratified table; outputs/tables/ks_hotspots_stratified.csv).
+- HDI shows the reverse: slightly negative pooled, positive within countries for nitrogen export, nature access and pollination (+0.16 to +0.20). Within their countries these hotspots lie in the more developed regions.
+- GDP per person (cell GDP over cell population) is slightly lower in land-service hotspots (δ −0.20 to −0.06) and higher for coastal risk (+0.17); total GDP mostly follows population.
 - These are co-occurrence results, not causal. Testing mechanisms would need sub-national tenure/governance data or case comparisons.
 - Field size (Mehrabi et al.) adds little: δ −0.06 to +0.12.
 :::
@@ -970,7 +1015,7 @@ The data support either logic. Which one to use is a policy choice, and it shoul
 
 ---
 
-## Inequality:
+## Inequality: Between Countries, Not Within Them
 
 ::: {style="font-size: 0.72em;"}
 
@@ -978,7 +1023,7 @@ The data support either logic. Which one to use is a policy choice, and it shoul
 <div class="stat-row">
   <div class="stat-callout">
     <span class="stat-value">+0.22–0.30</span>
-    <span class="stat-label">Cliff's δ for Gini: land-service hotspots sit in more unequal places</span>
+    <span class="stat-label">Cliff's δ for Gini, pooled; about zero within countries (−0.18 to +0.01)</span>
   </div>
   <div class="stat-callout accent">
     <span class="stat-value">~2.3×</span>
@@ -1001,29 +1046,29 @@ The data support either logic. Which one to use is a policy choice, and it shoul
 - Not a cause: decline and inequality occur together; we did not test why
 - Not impact: "connected" means downstream or within 1 h travel; how much of the decline reaches each person is not measured
 - Not households: Gini is measured for sub-national administrative units, not for the people in each cell
+- Not within countries: inside a country, hotspots are not in the more unequal regions
 
 :::
 ::: {.column width="50%"}
 
 **Open question**
 
-Why inequality, and not development level or poverty? Candidates: agricultural frontier expansion, land tenure, governance of land conversion. Any of them with a gridded layer can go into the same test
+Why do high-inequality countries, above all in Latin America, hold these hotspots? Candidates act at country level: agricultural frontier expansion, land tenure, governance of land conversion. National data on them can go into the same test
 
 :::
 :::
 
 ::: {.notes}
-- Paper Discussion, second section ("People in More Unequal Places Are More Exposed to Ecosystem Service Decline").
-- The inequality signal is small to moderate (δ +0.22 to +0.30) but consistent across the four land services, and it separates them from coastal risk; population and GDP are higher in hotspots of all five services, so they do not separate anything.
+- Paper Discussion, second section ("Decline Concentrates in Countries with High Income Inequality").
+- The pooled inequality signal is small to moderate (δ +0.22 to +0.30) but consistent across the four land services, and it separates them from coastal risk; population and GDP are higher in hotspots of all five services, so they do not separate anything.
+- Within countries it disappears (−0.18 to +0.01): a between-country pattern. Latin America & Caribbean, the region with the highest sub-national Gini, holds 21-39% of the land-service hotspots against 8-14% of background cells.
 - Coastal risk is the exception: higher HDI, and over-represented on both high-income OECD and low-income coasts.
 - The three candidates, in plain words:
   - Agricultural frontier expansion: unequal places may be where land is being opened up fastest.
   - Land tenure: who owns and controls land shapes how it gets converted.
   - Governance of land conversion: how well conversion is regulated.
-- Next step the pipeline supports: add a gridded layer for a candidate (e.g. deforestation or cropland expansion for the frontier) to the same KS / Cliff's δ test. That shows whether it also separates hotspots, still as co-occurrence. Explaining why needs more than that: case comparisons or causal designs.
-- Data limits: land tenure and governance mostly exist per country, not as grids; they can be joined to cells but add no sub-national detail.
-- Robustness to check first: the Gini signal may be driven by a few large unequal regions (many cells share one sub-national value), e.g. in Latin America.
-- Testing mechanisms would need sub-national tenure and governance data or case comparisons; future work.
+- Next step the pipeline supports: add a layer for a candidate to the same KS / Cliff's δ test, stratified the same way. Because the signal is between countries, country-level tenure and governance data are enough to start; a gridded layer (deforestation, cropland expansion) shows whether the frontier also separates hotspots within countries. Still co-occurrence; explaining why needs case comparisons or causal designs.
+- How it was checked: Cliff's δ computed inside each country and each World Bank region, strata combined with weights proportional to their hotspot-background pairs. Gini values above 0.75 for Suriname, French Guiana and part of Guyana (up to 1.39) are implausible and excluded from that check.
 - Gini layer: subnational (admin-1) Gini of disposable income, 2020; source citation still to confirm.
 :::
 
@@ -1073,9 +1118,9 @@ Why inequality, and not development level or poverty? Candidates: agricultural f
 
 | Question | Finding | Implication |
 |:---|:---|:---|
-| **WHAT** | N and sediment export rose (+1.6%, +1.4%), nature access fell (−8.7%, in every biome and region), pollination rose (+6.9%) partly through cropland expansion | Global averages hide opposite stories; each variable needs its own reading |
+| **WHAT** | N and sediment export rose (+1.6%, +1.4%), nature access fell (−8.7%, in every biome and region), pollination rose (+6.9%) partly through cropland expansion; strong adverse change on 2-7% of the land, most widespread along agricultural frontiers (Amazon arc, Sumatra, Chaco) | Global averages hide opposite stories; each variable needs its own reading |
 | **WHERE** | 189,932 hotspot cells, clustered in Latin America & Caribbean (1.9×) and East Asia & Pacific (1.3×); frequency and severity point to different places | Two prioritization logics: frequent hotspots vs rare total losses |
-| **WHO** | ~2.3× as frequent per unit area in lower-middle-income countries; land-service hotspots in more unequal places (Gini δ +0.22 to +0.30); 2.4B residents, 7.4B connected | Inequality, not only income level, marks where exposure concentrates |
+| **WHO** | ~2.3× as frequent per unit area in lower-middle-income countries; land-service hotspots in high-inequality countries, above all in Latin America (Gini δ +0.22 to +0.30 pooled, about zero within countries); 2.4B residents, 7.4B connected | Decline concentrates in lower-middle-income and high-inequality countries, where planning for services and for development need to meet |
 | **HOW** | Results move with metric, baseline, grouping and scale; the pipeline makes each choice explicit | Report sensitivity, not a single number; reuse the pipeline for regional questions |
 
 : {tbl-colwidths="[10,52,38]"}
@@ -1142,11 +1187,13 @@ Why inequality, and not development level or poverty? Candidates: agricultural f
 
 **Done**
 
-- Paper draft revised and shared for PI review (October 2026)
+- Paper draft with the co-authors (October-November 2026)
 - Five-service hotspot definition (export and risk), SPC as the primary metric
+- Change maps and their statistics on the native pixels
 - Coastal risk prevalence measured against coastal cells
 - Frequency vs severity of hotspots by biome, region and income group
-- Metric sensitivity and null models for co-occurrence
+- Metric sensitivity, null models for co-occurrence, inequality within countries and regions
+- Results as a `targets` pipeline, with runbook and stage map
 
 :::
 
@@ -1157,7 +1204,7 @@ Why inequality, and not development level or poverty? Candidates: agricultural f
 - Climate inputs for the 1992 vs 2020 SDR/NDR runs (same or era-specific?)
 - Every paper number traced to data by a verification script
 - Driver attribution (distance-decay, fixed-input reruns): future work
-- Hand-off: runbook, data documentation, regional worked example
+- Exposure and native-pixel stages into the pipeline; a regional worked example
 
 :::
 :::
@@ -1268,7 +1315,8 @@ Close to ordinary % change up to about ±40; compressed beyond that.
 | 1992 to 2020 change rasters, per-hectare conversion | Python (GDAL, rasterio) |
 | Path A: zonal statistics to grouping polygons | `zonal_stats_toolkit` (Python, Docker), .ini configs |
 | Path B: zonal statistics to the 10 km grid | `summary_pipeline_landgrid.py` (Python, exactextract, Docker), YAML configs |
-| Change, hotspots, prevalence, KS tests | R / Quarto notebooks in `analysis/`, functions in `R/` |
+| Change per cell, land cover change | R / Quarto notebooks in `analysis/` |
+| Hotspots, prevalence, overlap tests, figures | R `targets` pipeline (`_targets.R`), functions in `R/` |
 | Serviceshed routing (downstream, travel time) | workflow runner (Python, YAML), run by Rich Sharp |
 | Figures and the change explorer | R scripts in `scripts/mapping/`, R Shiny in `scripts/dashboard/` |
 
@@ -1279,7 +1327,9 @@ Services, dates, groupings and thresholds are set in config files, not in code.
 
 The heavy raster work runs in Docker images, so it runs the same on any machine.
 
-Open work: one service config shared by every step (now repeated across notebooks), a single script chain in place of the notebooks, and alignment with the NatCap TEEMs code base.
+One service definition (`R/service_config.R`) is shared by every step. The results run as a `targets` pipeline: it reruns only what a change affects and stops if a cell count shifts.
+
+Open work: exposure and the native-pixel maps into the pipeline, and alignment with the NatCap TEEMs code base.
 
 Code: github.com/springinnovate/global_NCP
 
@@ -1287,8 +1337,8 @@ Code: github.com/springinnovate/global_NCP
 :::
 
 ::: {.notes}
-- Q&A backup. Order of the R chain: process_data → hotspot_extraction → hotspot_synthesis → KS_tests_hotspots; `analysis/rebuild_hotspot_area_stats.R` currently replaces part of the synthesis step (coastal denominator fix).
-- Path B extraction: about 15-20 minutes per config for the 1.52 M-cell grid (runbook, Step 0).
+- Q&A backup. Order: zonal extraction → process_data.qmd (change per cell) → `targets::tar_make()` (hotspots, prevalence, land cover overlap and null model, figures); the KS notebook and the exposure scripts still run by hand. Stage map: docs/workflow.md.
+- Path B extraction: about 15-20 minutes per config for the 1.52 M-cell grid (docs/runbook.md, "Zonal extraction").
 - Repository: `analysis/` notebooks, `R/` functions and the service config (`service_config.R`), `scripts/mapping/` figures, `analysis_configs/` pipeline configs, `docs/` paper, book, runbook and this deck.
 :::
 
