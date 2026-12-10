@@ -2,8 +2,8 @@ project:
   type: book
 
 book:
-  title: "Ecosystem Service Hotspots: A Global Assessment of Change, Exposure, and Attribution, 1992–2020"
-  subtitle: "Where ecosystem service provision is changing, who is exposed, and the limits of land cover as a monitoring proxy"
+  title: "Ecosystem Service Hotspots: A Global Assessment of Change and Exposure, 1992–2020"
+  subtitle: "Where ecosystem service provision is changing, where change concentrates, and who is exposed"
   author: "Jerónimo Rodríguez Escobar, Becky Chaplin-Kramer, Richard P. Sharp, Stephen Polasky, [Additional Authors TBD]"
   date: last-modified
 

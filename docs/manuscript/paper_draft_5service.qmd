@@ -6,7 +6,12 @@ author:
   - "Richard P. Sharp"
   - "Stephen Polasky"
   - "Justin Johnson"
-  - "[Additional Authors TBD]"
+  - "Nfamara K. Dampha"
+  - "Colleen Miller"
+  - "Juan Rocha"
+  - "William Sidemo Holm"
+  - "Marta Sylla"
+  - "[Author order and affiliations TBD]"
 date: today
 format:
   docx:
@@ -28,7 +33,7 @@ execute:
 ::: {.content-visible when-format="docx"}
 # Global Change in Ecosystem Services: Hotspots of Decline and Who Is Exposed {.unnumbered}
 
-**Jerónimo Rodríguez Escobar, Becky Chaplin-Kramer, Richard P. Sharp, Stephen Polasky, Justin Johnson, [Additional Authors TBD]**
+**Jerónimo Rodríguez Escobar, Becky Chaplin-Kramer, Richard P. Sharp, Stephen Polasky, Justin Johnson, Nfamara K. Dampha, Colleen Miller, Juan Rocha, William Sidemo Holm, Marta Sylla [author order and affiliations TBD]**
 
 <!-- Manual title block, docx-only: quarto's docx writer doesn't render YAML title/subtitle/
 author as visible body text the way html does (confirmed 2026-09-02) -- without this, the

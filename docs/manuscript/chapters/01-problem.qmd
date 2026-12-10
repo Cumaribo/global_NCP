@@ -1,152 +1,131 @@
----
-title: "The Challenge"
-subtitle: "Context and motivation"
----
+# The Challenge {#sec-challenge}
 
-## Global Ecosystem Services Under Pressure
+## Ecosystem services are declining, and unevenly
 
-The well-being of billions of people is intrinsically linked to the health of ecosystems. These life-support systems, often called **ecosystem services**—defined as the ecological processes and structural configurations through which natural systems sustain and fulfil human life (Millennium Ecosystem Assessment, 2005; Chaplin-Kramer et al., 2019)—include:
+Ecosystem services are the benefits that people obtain from ecosystems, generated through their
+structure, functions and processes (Millennium Ecosystem Assessment, 2005; Daily et al., 2009): clean
+water, protection from coastal hazards, crop pollination, contact with nature and many others. Global assessments agree that their provision is
+declining. The Millennium Ecosystem Assessment (2005) found about 60% of the services it examined
+degraded or used unsustainably; IPBES (2019) found that 14 of 18 categories of nature's contributions
+to people had declined since 1970, most of them regulating and non-material ones; Brauman et al.
+(2020) reached the same conclusion from a synthesis of global indicators.
 
-- **Water purification and erosion control** – Nitrogen and sediment retention.
-- **Food production** – Pollination of crops; fisheries productivity.
-- **Climate regulation** – Carbon sequestration; temperature buffering.
-- **Coastal protection** – Mangroves and coral reefs reducing storm surge impact.
-- **Cultural value** – Recreation, spiritual significance of natural areas.
+Billions of people depend on these services. At least 87% of the world's population lives in areas
+that benefit from critical natural assets for local contributions, while only 16% live on the land
+that holds them (Chaplin-Kramer et al., 2023). Under future land use and climate scenarios, up to 5
+billion people face higher water pollution and insufficient pollination for nutrition, above all in
+Africa and South Asia (Chaplin-Kramer et al., 2019). The burden of decline is expected to fall
+disproportionately on people with limited capacity to adapt (Millennium Ecosystem Assessment, 2005;
+IPBES, 2019; Fedele et al., 2021).
 
-Yet these life-support systems are changing rapidly and unevenly across the globe. Between 1992 and 2020:
+Many of these benefits reach people close to where they are generated. Clean water benefits those who
+draw it downstream, coastal habitats protect the people and infrastructure behind them, pollinators
+support yields on cropland within their foraging range, and natural areas contribute to health and
+well-being for those who can reach them. When provision declines in a place, the loss is borne by the
+people who live there as well as downstream, and it is hardest to offset where households have the
+fewest alternatives, such as water treatment, coastal defences or purchased inputs (Chaplin-Kramer et
+al., 2019). Where decline concentrates, and who lives there, therefore matters as much as how much
+ecosystem services declined globally.
 
-- Forest cover declined by ~178 million hectares globally (FAO, 2020).
-- Agricultural intensification accelerated in developing regions (IPBES, 2019).
-- Wetland conversion for urban/agricultural use reached critical levels (Ramsar Convention on Wetlands, 2018).
-- Climate change intensified rainfall variability and droughts (IPCC, 2021).
+That decline is uneven has so far been shown mostly in snapshots and future scenarios. Measuring it
+as change over time, service by service, is what this analysis adds.
 
-**The problem**: Ecosystem service decline is *geographically uneven*. Some regions face intense loss while others remain relatively stable. Worse, the *burden falls disproportionately on low-income countries and vulnerable populations* least able to adapt.
+## What global assessments still lack
 
-## Gaps in Global Change Assessment
+The assessments above establish that ecosystem services are declining and that this threatens
+human well-being. Global analyses have since reconstructed long-term trends from modelled land use and
+climate, or summarised ecosystem services as a composite value index over administrative units (Kim et
+al., 2024; Peng et al., 2023). To our knowledge, no study has yet tracked how individual ecosystem
+services changed over recent decades from observed remote-sensing products, at a resolution fine
+enough to locate where decline concentrates and who is exposed to it.
 
-Understanding the spatial dynamics of ES provision change requires answering four structurally linked questions — and current global assessments address them incompletely, in isolation, or not at all:
+## Three questions
 
-### **WHAT has changed?**
-How has the provision of ecosystem services shifted between 1992 and 2020 — in direction, magnitude, and across regions? Without a temporally explicit, globally consistent baseline, patterns of change remain poorly characterised.
+This analysis tracks five ecosystem services modelled for 1992 and 2020 with the same modelling suite
+(InVEST; Sharp et al., 2020). It brings both years to a common 100 km² equal-area grid and a common
+measure of change, compares how change and its hotspots are distributed across World Bank regions,
+countries, biomes and income groups, and asks three linked questions:
 
-### **WHERE is change most severe?**
-The geography of change matters. Which landscapes are experiencing the most intense declines in ES provision, and is the burden distributed evenly across regions and income groups?
+| Question | What it asks | Chapter |
+|---|---|---|
+| **WHAT** changed? | How ecosystem service provision changed between 1992 and 2020, in direction and magnitude, globally and by region, biome and income group | @sec-what |
+| **WHERE** does decline concentrate? | Where decline is most intense, how often it occurs and how severe it is, and which regions and income groups hold a disproportionate share | @sec-where |
+| **WHO** is exposed? | Which socioeconomic contexts coincide with intense decline, and how many people live in or are connected to the places where it occurs | @sec-who |
 
-### **WHO is most exposed?**
-Not all ES provision loss affects populations equally. Understanding which populations are most exposed to those declines — and at what scale — is essential for equitable and effective policy responses.
+: {tbl-colwidths="[20,62,18]"}
 
-### **Is land cover change alone enough to track ES provision decline?**
-Land cover conversion is a known driver of ES change, but whether monitoring it alone is sufficient to identify where provision is declining most remains an open and consequential question — particularly for conservation strategies that rely on deforestation mapping as a proxy for ecosystem health.
+A fourth question, what drives the change, follows naturally. A first look compares the hotspots with
+intense land cover conversion over the same period (@sec-why). It shows that a cell-by-cell overlay
+cannot answer the question, and sets out what analysis could.
 
-**Where this fits alongside existing work.** Two recent studies come closest to this framework at global scale. Kim et al. (2024) project multi-decade biodiversity and ecosystem-service trends from 1900–2050 using reconstructed land-use and climate hindcasting rather than directly observed satellite data. Peng et al. (2023) assess a global ecosystem-service supply-demand balance at county level, using Costanza-tradition value-transfer coefficients rather than process-based biophysical modeling — and note themselves that finer, grid-scale analysis is a needed next step they didn't take. This analysis differs from both: directly observed land cover paired with process-based InVEST modeling, at grid-cell resolution, with explicit hotspot identification, beneficiary exposure, and land-cover attribution — none of which either study provides.
+## Five services
 
-## Our Approach: A Four-Question Framework
+The five services are those modelled worldwide for both 1992 and 2020:
 
-This book integrates global ecosystem service models, satellite land cover data, and socioeconomic layers to address four structurally linked questions about ES provision change between 1992 and 2020:
+- **Nitrogen export** and **sediment export**: the amounts of nitrogen and sediment delivered to
+  streams, which shape water quality downstream.
+- **Coastal risk**: the vulnerability of coastlines given their habitats and exposure.
+- **Pollination**: crop production supported by wild pollinators near farmland.
+- **Nature access**: people's proximity to natural habitat.
 
-1. **WHAT Analysis** (Chapter 3)
-   - How has ES provision changed between 1992 and 2020, globally and by region?
-   - In which direction and at what magnitude — across five hotspot-defining services (plus three secondary ratio variables), world regions, income groups, and biomes?
+Together they cover clean water, protection from coastal hazards, food production and contact with
+nature, building on the services mapped globally by Chaplin-Kramer et al. (2019). Each has a clear
+direction of adverse change (more export, more risk, less pollination, less access) and identifiable
+beneficiaries. @sec-methods describes the models and data.
 
-2. **WHERE Analysis** (Chapters 4–5)
-   - Where is ES provision change most intense — and is the burden distributed evenly?
-   - Where do multiple services decline simultaneously, compounding the impact?
+## A pipeline for many questions
 
-3. **WHO Analysis** (Chapter 6)
-   - How many people are directly exposed to areas of intense ES provision loss?
-   - What socioeconomic characteristics define those populations?
-   - How far does local decline cascade through connected beneficiaries downstream?
+The numbers in this book answer three questions with one set of choices: a change metric, a hotspot
+threshold, a grid, a set of groupings and two dates. Each of those is an input to the pipeline, not
+a fixed part of it. The same code can rank absolute instead of proportional change, select the most
+favourable change instead of the most adverse, summarize by any set of polygons, or take other
+services and dates. Several results in later chapters come from exactly such variations, such as the
+comparison of proportional and absolute hotspots in @sec-where.
 
-4. **WHY Analysis** (Chapter 5)
-   - Is monitoring land cover change alone sufficient to track where ES provision is declining most?
-   - How much of the most severe ES decline co-occurs with detectable land conversion — and what does the gap tell us about monitoring strategies?
+This matters for how the results are read. Proportional and absolute change select partly different
+hotspots, and the regions and biomes with the largest change differ between them. A credible
+assessment states its metric, baseline, grouping and scale and shows how sensitive its conclusions
+are to each. The pipeline makes those checks repeatable; @sec-annex documents it.
 
-## Users of this analysis
+## Who this book is for
 
-**Conservation organizations**: Direct limited resources to regions of greatest need, vulnerable populations.
+The analysis is meant for people who set priorities across large areas: conservation organizations
+and donors deciding where to direct resources, governments planning land use and adaptation, and
+researchers testing hypotheses about how and why ecosystem services change. Its maps of change and of
+who depends on it can also feed ecosystem accounting, such as the UN System of Environmental-Economic
+Accounting (United Nations et al., 2021), and global assessments such as those of IPBES.
 
-**Governments**: Identify priorities for environmental policy, land-use planning, climate adaptation strategies.
+It is not a tool for choosing individual sites. Results are summarized on 100 km² cells and rest on
+globally parameterized models; local decisions need local data and validation (@sec-conclusions).
 
-**International donors**: Allocate development aid strategically, considering both ecosystem and equity dimensions.
+## Reading this book
 
-**Research**: Understand spatial and mechanistic patterns in ecosystem service change; ground-truth hypotheses.
+- **The findings**: the Summary, then @sec-what, @sec-where, @sec-who and @sec-conclusions.
+- **A region or country**: the regional profiles chapter, which can be filtered by geography.
+- **The methods**: @sec-methods, then @sec-annex for the technical details and the pipeline.
 
-**Corporations**: Manage supply chain risks; invest in nature-positive initiatives where impacts are greatest.
+## References {.unnumbered}
 
-**Nature accounting practitioners**: The spatially explicit, temporally grounded ES change data generated here provide direct inputs for Gross Ecosystem Product (GEP) calculations and broader nature accounting frameworks (SEEA, TNFD). Where is ES provision declining, by how much, and who depends on it — these are precisely the quantities that national and subnational accounts need but currently lack at global scale.
-
-## How to Use This Book
-
-The book is structured around four research questions — WHAT, WHERE, WHO, WHY — each addressed in its own chapter. Below are suggested paths depending on your interest.
-
-**Quick read** — the core findings without the methodology:
-- Chapter 1: Problem and motivation (this chapter)
-- Chapter 3: What changed globally (WHAT)
-- Chapter 4: Where hotspots are concentrated (WHERE)
-- Chapter 8: Conclusions and implications
-
-**Policy-focused** — findings plus regional context:
-- Chapters 1, 3, 4, 8 (above)
-- Chapter 6: Which populations and socioeconomic contexts are most exposed (WHO)
-- Chapter 7: Regional hotspot profiles — filter to your geography of interest
-
-**For researchers** — full analytical depth:
-- Chapter 2: Methods (data sources, dual-pathway design, SPC, KS tests, attribution)
-- Chapter 3: WHAT — global ES trajectories (Path A)
-- Chapter 4: WHERE — hotspot detection and relative intensity (Path B)
-- Chapter 5: WHY — land cover attribution and the monitoring gap
-- Chapter 6: WHO — socioeconomic profiling and serviceshed multiplier
-- Chapter 9: Technical Appendix — pipeline documentation and validation
-
-**Complete read** — all chapters in order, with interactive tables in Chapter 4 and 7.
-
-## Caveats & Transparency
-
-This analysis synthesizes global data at 10km resolution. Important limitations:
-
-- **Coarse resolution** — Each 100 km² grid cell aggregates substantial sub-grid heterogeneity. Intense localised change within a cell may be masked by surrounding stable areas. Finer-resolution regional applications — which this pipeline directly supports — would reveal patterns invisible at global scale.
-
-- **Two-snapshot design** — The analysis compares 1992 and 2020 endpoints only. Intermediate dynamics — recovery events, accelerating trends, threshold crossings — are not captured, and the 2020 endpoint is now several years old. Extending the analysis to additional time points (e.g. 2000, 2010) would characterise trajectories rather than net change. This is a documented future extension; the pipeline is designed to accommodate additional snapshots without structural modification.
-
-- **The attribution gap and what it means** — 63.3% of ES hotspot cells do not co-occur with *intense* (top 5%) land cover conversion from any of five conversion drivers, at the 10km grid scale. This is not because land cover conversion is unrelated to ES decline: the observed 36.7% co-occurrence rate among ES hotspots is far above the 5.0% background rate of conversion hotspots elsewhere on the grid (risk ratio 7.3; equivalently, odds ratio 10.9) — a strong, highly significant association that holds for every individual driver (risk ratios ranging 4.3–94.6). But even this five-driver definition of "intense conversion" still fails to co-occur with the majority of the most severe ES declines. This is a spatial co-occurrence finding, not a causal diagnosis — the current design cannot partition candidate mechanisms behind the remaining gap.
-
-- **Model and data quality** — InVEST outputs depend on land cover inputs and globally applied default biophysical parameters. Local parameterisation and validation against observed data remain important next steps, particularly for fine-scale or policy-facing applications.
-
-These limitations are acknowledged openly. This analysis is a foundation for spatial prioritisation and hypothesis-driven research, not a definitive account of drivers or impacts.
-
-## About the Analysis
-
-**Authors**: Jerónimo Rodríguez Escobar, Becky Chaplin-Kramer, Richard P. Sharp, Stephen Polasky, [Additional Authors TBD]
-
-**Data sources**:
-
-- [InVEST ecosystem service models (Sharp et al., 2020)](https://naturalcapitalproject.stanford.edu/software/invest)
-- [ESA CCI Land Cover v2.0.7](https://climate.esa.int/en/projects/land-cover/) — 1992 baseline (Defourny et al., 2017)
-- [Copernicus C3S Global Land Cover v2.1.1](https://cds.climate.copernicus.eu/) — 2020 endpoint; continuation of ESA CCI lineage [citation TBD]
-- [IUCN AOO 10km equal-area grid (Murray, 2017)](https://doi.org/10.6084/m9.figshare.4653439.v1)
-- [Global Human Settlement Layer – Population (GHSL-POP)](https://human-settlement.emergency.copernicus.eu/) (Schiavina et al., 2019)
-- Gross Domestic Product: gridded total GDP (Kummu et al., 2018) [citation TBD — verify source]
-- [Human Development Index (HDI)](https://doi.org/10.1038/s41467-026-68805-6): ML-downscaled gridded predictions, Sherman et al. (2026)
-- Gini coefficient: gridded admin-1 disposable income Gini, 2020 [citation TBD — source unconfirmed]
-- Agricultural plot-size metrics: Mehrabi et al. (2021)
-- World Bank regional and income-group classifications (World Bank, 2023)
-
-**Methods**:
-
-- **Biophysical modelling** — Eight ecosystem services modeled with InVEST at 300m resolution for 1992 and 2020. Volumetric outputs (nitrogen and sediment export) normalised to per-hectare units before spatial extraction to correct for latitude-dependent pixel area variation in the WGS84 source rasters; index and ratio services (pollination, nature access, retention ratios, coastal risk) are dimensionless and used as-is.
-
-- **Dual-pathway analytical design** — Path A extracts per-hectare rasters directly to regional groupings (countries, biomes, income groups) at pixel level, then sums to regions — producing unbiased volumetric trajectories for the WHAT analysis. Path B aggregates the same rasters to ~1.3 million equal-area 100 km² cells (IUCN AOO 10km equal-area grid) *before* computing change, enabling global hotspot ranking and socioeconomic profiling. The two paths answer different spatial questions and must not be conflated (see Chapter 2 for full rationale).
-
-- **Hotspot extraction** — Cells in the most intense 5% of Symmetric Percentage Change (SPC) per service, ranked globally. SPC is bounded ±200% and robust to near-zero baselines, enabling direct comparison across services measured in different units.
-
-- **Socioeconomic profiling** — Two-sample Kolmogorov-Smirnov tests comparing hotspot cells against a matched median-background population, complemented by Cliff's Delta effect sizes. Four covariates: population density (GHS-POP), GDP, HDI, Gini coefficient. 39 of 40 service–covariate combinations significant after FDR correction.
-
-- **Population exposure and serviceshed routing** — In-situ exposure: GHS-POP summed within hotspot grid cells. Connected beneficiaries: downstream populations traced through hydrological routing and travel-time access networks.
-
-- **Land cover attribution** — Spatial co-occurrence test between ES hotspot cells (top 5% SPC) and land cover conversion hotspot cells (top 5% of gross conversion magnitude per Pontius & Millones contingency matrix). Result is an attribution gap quantifying spatial co-occurrence — not a causal partition of ES decline.
-
-- **Reproducibility** — Open-source R and Python pipeline; all methods documented in Chapter 9 (Technical Appendix). Core scripts: `Python_scripts/summary_pipeline_landgrid.py` (extraction), `analysis/hotspot_extraction.qmd` (detection), `analysis/KS_tests_hotspots.qmd` (profiling).
-
-## What's Next
-
-Chapter 2 presents the full methodological framework in detail. Chapters 3–7 address the four research questions in sequence: global ES trajectories (WHAT), hotspot geography (WHERE), drivers and the monitoring gap (WHY), and socioeconomic exposure (WHO). Chapter 8 synthesises the findings and discusses implications.
+- Brauman, K. A., Garibaldi, L. A., Polasky, S., et al. (2020). Global trends in nature's
+  contributions to people. *Proceedings of the National Academy of Sciences*, 117(51), 32799-32805.
+- Chaplin-Kramer, R., Sharp, R. P., Mandle, L., et al. (2019). Global modeling of nature's
+  contributions to people. *Science*, 366(6462), 255-258.
+- Chaplin-Kramer, R., Neugarten, R. A., Sharp, R. P., et al. (2023). Mapping the planet's critical
+  natural assets. *Nature Ecology & Evolution*, 7(1), 51-61.
+- Daily, G. C., Polasky, S., Goldstein, J., et al. (2009). Mainstream conservation into practical
+  decisions. *Frontiers in Ecology and the Environment*, 7(1), 21-28.
+- Fedele, G., Donatti, C. I., Bornacelly, I., & Hole, D. G. (2021). Nature-dependent people: Mapping
+  human direct use of nature for basic needs across the tropics. *Global Environmental Change*, 71,
+  102368.
+- IPBES (2019). *Global assessment report on biodiversity and ecosystem services*. IPBES secretariat,
+  Bonn.
+- Kim, H., et al. (2024). Global trends and scenarios for terrestrial biodiversity and ecosystem
+  services from 1900 to 2050. *Science*, 384(6694).
+- Millennium Ecosystem Assessment (2005). *Ecosystems and Human Well-being: Synthesis*. Island Press,
+  Washington, DC.
+- Peng, Y., Chen, W., Pan, S., Gu, T., & Zeng, J. (2023). Identifying the driving forces of global
+  ecosystem services balance, 2000-2020. *Journal of Cleaner Production*, 426, 139019.
+- Sharp, R., Douglass, J., Wolny, S., et al. (2020). *InVEST User's Guide*. The Natural Capital
+  Project.
+- United Nations et al. (2021). *System of Environmental-Economic Accounting: Ecosystem Accounting
+  (SEEA EA)*. United Nations, New York.
