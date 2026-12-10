@@ -93,7 +93,7 @@ for (g in names(groups)) for (v in names(variants)) {
   }
 
   p <- (panel(d_abs, "mean_val", "Absolute change per unit area", "2020 minus 1992", TRUE, scales) |
-        panel(d_pct, "sym_pct_change", "Relative change (SPC, %)", "Symmetric percentage change, 1992 to 2020",
+        panel(d_pct, "sym_pct_change", "Relative change (%)", "Relative change (%), 1992 to 2020",
               names_on_pct, scales)) +
     plot_annotation(title = cfg$title,
                     theme = theme(plot.title = element_text(size = 20, face = "bold", hjust = 0.5))) +
@@ -107,11 +107,15 @@ for (g in names(groups)) for (v in names(variants)) {
 
   # one metric per figure (SPC for the main text, absolute change for the Supplement)
   if (v == "main" && g != "country") {
-    single <- list(spc = list(d = d_pct, val = "sym_pct_change", x = "Symmetric percentage change (%), 1992 to 2020"),
+    single <- list(spc = list(d = d_pct, val = "sym_pct_change", x = "Relative change (%), 1992 to 2020"),
                    abs = list(d = d_abs, val = "mean_val", x = "Absolute change per unit area, 2020 minus 1992"))
     for (m in names(single)) {
       s <- single[[m]]
-      p1 <- panel(s$d, s$val, NULL, s$x, TRUE, scales) + theme(legend.position = "bottom")
+      # five services in a 3-column grid leave the bottom-right slot empty: put the legend there
+      p1 <- panel(s$d, s$val, NULL, s$x, TRUE, scales) +
+        theme(legend.position = "inside", legend.position.inside = c(0.84, 0.22),
+              legend.justification = c(0.5, 0.5), legend.title = element_text(face = "bold", size = 11),
+              legend.text = element_text(size = 11), legend.key.size = unit(0.6, "cm"))
       out1 <- file.path(out_dir, paste0(g, "_", m, ".png"))
       ggsave(out1, p1, width = 11, height = 1.2 + row_h * 2, bg = "white", dpi = 300)
       message("wrote ", out1)

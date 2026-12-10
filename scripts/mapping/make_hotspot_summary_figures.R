@@ -48,6 +48,7 @@ fig_height <- function(n_groups) 1.0 + 0.22 * n_groups
 land_services <- setdiff(names(services), "C_Risk")
 stats <- read_csv(file.path(data_dir(), "processed/tables/hotspot_area_stats.csv"), show_col_types = FALSE)
 dir.create(file.path(out_root, "intensity"), recursive = TRUE, showWarnings = FALSE)
+prev_plots <- list(); box_plots <- list()
 for (g in names(groupings)) {
   d <- stats |> filter(grouping_var == g, service %in% land_services) |>
     mutate(relative_intensity = coalesce(relative_intensity, 0),
@@ -65,6 +66,7 @@ for (g in names(groupings)) {
   out <- file.path(out_root, "intensity", paste0("hotspot_relative_intensity_", groupings[[g]]$file, ".png"))
   ggsave(out, p, width = 11, height = fig_height(nlevels(d$group)), dpi = 300, bg = "white")
   message("wrote ", out)
+  prev_plots[[g]] <- p
 }
 
 coastal <- stats |> filter(service == "C_Risk", grouping_var %in% c("region_wb", "income_grp")) |>
@@ -84,6 +86,7 @@ p <- ggplot(coastal, aes(relative_intensity, group, fill = over)) +
 out <- file.path(out_root, "intensity", "hotspot_relative_intensity_coastal_risk.png")
 ggsave(out, p, width = 8, height = 2.6, dpi = 300, bg = "white")
 message("wrote ", out)
+prev_coastal <- p
 
 # --- SPC within hotspot cells -------------------------------------------------------------------
 # Production hotspot flags (the 189,932-cell set the paper reports, same as the prevalence table),
@@ -122,12 +125,13 @@ for (g in names(groupings)) {
     facet_wrap(~ service, nrow = 1, scales = "free_x") +
     scale_x_continuous(n.breaks = 4) +
     scale_fill_gradient(low = "#FDEEDC", high = "#B85500", guide = "none") +
-    labs(x = "SPC within hotspot cells (%)", y = NULL) +
+    labs(x = "Relative change within hotspot cells (%)", y = NULL) +
     base_theme
   dir.create(file.path(out_root, "boxplots_unified", g), recursive = TRUE, showWarnings = FALSE)
   out <- file.path(out_root, "boxplots_unified", g, "boxplots_pct.png")
   ggsave(out, p, width = 11, height = fig_height(nlevels(s$group)), dpi = 300, bg = "white")
   message("wrote ", out)
+  box_plots[[g]] <- p
 }
 
 # --- coastal risk: SPC within its hotspot cells, by region and income group ----------------------
@@ -154,11 +158,30 @@ p <- ggplot(cs, aes(y = group, xmin = ymin, xlower = lower, xmiddle = middle, xu
                linewidth = 0.3, width = 0.7) +
   facet_wrap(~ panel, nrow = 1, scales = "free_y") +
   scale_fill_gradient(low = "#FDEEDC", high = "#B85500", guide = "none") +
-  labs(x = "SPC of coastal risk within its hotspot cells (%)", y = NULL) +
+  labs(x = "Relative change of coastal risk within its hotspot cells (%)", y = NULL) +
   base_theme
 dir.create(file.path(out_root, "boxplots_unified", "coastal_risk"), recursive = TRUE, showWarnings = FALSE)
 out <- file.path(out_root, "boxplots_unified", "coastal_risk", "boxplots_pct.png")
 ggsave(out, p, width = 8, height = 2.6, dpi = 300, bg = "white")
+message("wrote ", out)
+box_coastal <- p
+
+# --- combined figures: relative prevalence (A) above relative change within hotspots (B) ----------
+# One file per figure, as asked in the co-author round (2026-12); the separate panels above stay for
+# the book and the presentation.
+library(patchwork)
+dir.create(file.path(out_root, "hotspot_summary"), recursive = TRUE, showWarnings = FALSE)
+tagged <- function(a, b) (a / b) + plot_annotation(tag_levels = "A") &
+  theme(plot.tag = element_text(face = "bold", size = 13))
+for (g in names(groupings)) {
+  n <- nlevels(prev_plots[[g]]$data$group)
+  out <- file.path(out_root, "hotspot_summary", paste0("hotspot_prevalence_change_", groupings[[g]]$file, ".png"))
+  ggsave(out, tagged(prev_plots[[g]], box_plots[[g]]), width = 11, height = 2 * fig_height(n) + 0.3,
+         dpi = 300, bg = "white")
+  message("wrote ", out)
+}
+out <- file.path(out_root, "hotspot_summary", "hotspot_prevalence_change_coastal_risk.png")
+ggsave(out, tagged(prev_coastal, box_coastal), width = 8, height = 5.4, dpi = 300, bg = "white")
 message("wrote ", out)
 print(cs |> select(panel, group, n, middle))
 

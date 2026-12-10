@@ -1,19 +1,20 @@
-"""Change at native resolution in five windows of equal ground size (paper figure next to the global map).
+"""Change at native resolution in four windows of equal ground size (paper Figure 2, next to the global map).
 
 Each window spans 4 degrees of latitude (about 445 km) and the same distance in longitude, so the
 longitude span widens with latitude; panels are drawn at true aspect, with a 1-degree graticule and a
 100 km scale bar.
 
 Windows come from analysis/find_change_insets.py (outputs/tables/change_map_stats_native/
-inset_candidates.csv): the windows with the densest strong adverse change (Sumatra, southern Amazon,
-Chaco), the densest strong favourable change (Benin-Togo) and the strongest nature access loss
-(northern Kazakhstan). The Chaco and southeastern China windows are the areas with the highest overall change in each region, the mean
-over the four services of the share of land with strong change in either direction
-(analysis/best_change_area.py). Each panel is the per-pixel SPC of the native raster (300 m; 2 km for
-nature access, reprojected to lon/lat by nearest neighbour), over the full -200% to +200% range with a
-square-root colour stretch so moderate changes stay visible. Orange = adverse for that service.
+inset_candidates.csv). Four contrasting windows are kept (co-author round, 2026-12): two with the
+densest strong adverse change (southern Amazon, Argentine Chaco), the densest strong favourable change
+(Benin-Togo) and the strongest nature access loss (northern Kazakhstan). The Chaco window is the area
+with the highest overall change in its region, the mean over the four services of the share of land
+with strong change in either direction (analysis/best_change_area.py). Each panel is the per-pixel
+relative change (SPC) of the native raster (300 m; 2 km for nature access, reprojected to lon/lat by
+nearest neighbour), over the full -200% to +200% range with a square-root colour stretch so moderate
+changes stay visible. Orange = adverse for that service.
 
-A locator map on top shows where the five windows are.
+A locator map on top shows where the windows are.
 
 Usage: .venv/bin/python scripts/mapping/make_native_change_insets.py
 Writes: outputs/plots/maps/native_change_insets.png
@@ -34,14 +35,15 @@ ROOT = Path(__file__).resolve().parents[2]
 NAT = ROOT / "data" / "processed" / "native_spc"
 ORANGE, TEAL, ZERO = "#F07D00", "#009191", "#ededed"
 
-WINDOWS = [  # (label, lat centre, lon centre)
-    ("A  Sumatra (Riau-Jambi)", 0.0, 103.0),
-    ("B  S Amazon (Mato Grosso-Para)", -11.0, -56.0),
-    ("C  Argentine Chaco", -28.0, -62.5),
-    ("D  SE China (Jiangxi-Hunan)", 26.5, 114.5),
-    ("E  Benin-Togo", 9.0, 2.0),
-    ("F  Northern Kazakhstan", 51.0, 76.0),
+WINDOWS = [  # (label, lat centre, lon centre); four contrasting areas (co-author round, 2026-12)
+    # centres = top-ranked equal-ground windows (analysis/find_change_insets.py --equal-ground):
+    # sediment export adverse, nitrogen export adverse, nitrogen export favourable, nature access adverse
+    ("A  S Amazon (Mato Grosso-Para)", -11.0, -55.98),
+    ("B  Argentine Chaco", -28.0, -62.73),
+    ("C  Benin-Togo", 9.0, 2.02),
+    ("D  Northern Kazakhstan", 51.2, 75.6),
 ]
+# dropped from the six-panel version: ("Sumatra (Riau-Jambi)", 0.0, 103.0), ("SE China (Jiangxi-Hunan)", 26.5, 114.5)
 SERVICES = [("n_export", "Nitrogen export", True), ("sed_export", "Sediment export", True),
             ("pollination", "Pollination", False), ("nature_access", "Nature access", False)]
 HALF = 2.0
@@ -82,7 +84,7 @@ import geopandas as gpd
 from shapely.geometry import box
 
 DATA = Path(os.environ.get("GLOBAL_NCP_DATA", ROOT / "data"))
-fig = plt.figure(figsize=(13, 24))
+fig = plt.figure(figsize=(13, 3.3 * (1.35 + len(WINDOWS))))
 gs = fig.add_gridspec(len(WINDOWS) + 1, len(SERVICES), height_ratios=[1.35] + [1] * len(WINDOWS),
                       hspace=0.12, wspace=0.08)
 loc = fig.add_subplot(gs[0, :])
@@ -140,7 +142,7 @@ ticks = [-200, -50, -10, 0, 10, 50, 200]
 cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=norm, cmap=CMAP), ax=axes.ravel().tolist(),
                   orientation="horizontal", fraction=0.02, pad=0.03, aspect=60, shrink=0.6, ticks=ticks)
 cb.ax.set_xticklabels([str(abs(t)) for t in ticks], fontsize=9)
-cb.set_label("Change (SPC, %)", fontsize=10)
+cb.set_label("Relative change (%)", fontsize=10)
 cb.ax.text(0, 1.6, "Favourable", transform=cb.ax.transAxes, ha="left", fontsize=10, color=TEAL, fontweight="bold")
 cb.ax.text(1, 1.6, "Adverse", transform=cb.ax.transAxes, ha="right", fontsize=10, color=ORANGE, fontweight="bold")
 

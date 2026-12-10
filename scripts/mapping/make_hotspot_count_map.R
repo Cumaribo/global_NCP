@@ -16,6 +16,26 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 # outputs/plots/maps/ is shared with other scripts (native change maps, insets, coastal zooms):
 # this script overwrites its own files and must not clear the folder.
 
+# A cell on the antimeridian can be stored with vertices at about -180 and +180, so after
+# reprojection it is drawn as a line across the whole map (one cell, near 180E 65.6N, in the
+# 5% SPC set). Split such cells at the dateline before reprojecting.
+fix_antimeridian <- function(x) {
+  width <- vapply(st_geometry(x), function(g) {
+    b <- st_bbox(g)
+    b[["xmax"]] - b[["xmin"]]
+  }, numeric(1))
+  wide <- which(width > 180)
+  if (length(wide) > 0) {
+    old <- sf_use_s2(FALSE)
+    on.exit(sf_use_s2(old), add = TRUE)
+    fixed <- st_wrap_dateline(st_shift_longitude(x[wide, ]),
+                              options = c("WRAPDATELINE=YES", "DATELINEOFFSET=10"))
+    st_geometry(x)[wide] <- st_geometry(fixed)
+    message("  -> split ", length(wide), " cell(s) at the antimeridian")
+  }
+  x
+}
+
 # 1. First Look Map Function
 generate_first_look_map <- function(gpkg_path, out_file, metric) {
   message("Generating First Look map from: ", gpkg_path)
@@ -24,7 +44,7 @@ generate_first_look_map <- function(gpkg_path, out_file, metric) {
     return(NULL)
   }
 
-  hotspots <- st_read(gpkg_path, quiet = TRUE)
+  hotspots <- fix_antimeridian(st_read(gpkg_path, quiet = TRUE))
   world <- ne_countries(scale = "medium", returnclass = "sf")
 
   metric_label <- ifelse(metric == "pct", "Percentage Change", "Absolute Change")
@@ -51,7 +71,7 @@ generate_count_maps <- function(gpkg_path, metric, base_sf) {
     return(NULL)
   }
 
-  sf_data <- st_read(gpkg_path, quiet = TRUE)
+  sf_data <- fix_antimeridian(st_read(gpkg_path, quiet = TRUE))
   sf_data <- st_transform(sf_data, crs = "EPSG:8857")
 
   # Map 1: Capped at 4+

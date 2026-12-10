@@ -19,7 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 NAT = ROOT / "data" / "processed" / "native_spc"
 SERVICES = {"n_export": "n_export_agg_f18.tif", "sed_export": "sed_export_agg_f18.tif",
             "pollination": "pollination_agg_f18.tif"}   # nature access (equal-area grid) is handled below
-WIN = float(sys.argv[1]) if len(sys.argv) > 1 else 4.0
+EQUAL = "--equal-ground" in sys.argv   # windows of equal ground size: WIN deg of latitude x WIN/cos(lat) deg of longitude
+_args = [a for a in sys.argv[1:] if not a.startswith("--")]
+WIN = float(_args[0]) if _args else 4.0
 STEP_DEG, BLOCK = 1.0, 0.05
 
 
@@ -36,10 +38,35 @@ for svc, f in SERVICES.items():
     lat = top - (np.arange(n.shape[0]) + 0.5) * BLOCK
     area = n * np.cos(np.radians(lat))[:, None]
     k, s = int(WIN / BLOCK), int(STEP_DEG / BLOCK)
-    A = box_sum(area, k)[::s, ::s]
-    full = box_sum(np.full_like(area, 1.0) * np.cos(np.radians(lat))[:, None] * 324, k)[::s, ::s]
-    ADV = box_sum(adv * area, k)[::s, ::s] / np.where(A > 0, A, 1)
-    FAV = box_sum(fav * area, k)[::s, ::s] / np.where(A > 0, A, 1)
+    one = np.cos(np.radians(lat))[:, None] * 324 * np.ones_like(area)
+    if not EQUAL:
+        A = box_sum(area, k)[::s, ::s]
+        full = box_sum(one, k)[::s, ::s]
+        ADV = box_sum(adv * area, k)[::s, ::s] / np.where(A > 0, A, 1)
+        FAV = box_sum(fav * area, k)[::s, ::s] / np.where(A > 0, A, 1)
+        KX = np.full(A.shape[0], k)
+    else:
+        # same rows as the square windows; the column span widens with latitude (equal ground size)
+        rc = lambda x: np.pad(np.cumsum(x, 0), ((1, 0), (0, 0)))
+        cA, cAdv, cFav, cOne = rc(area), rc(adv * area), rc(fav * area), rc(one)
+        nI = (n.shape[0] - k) // s + 1
+        nJ = (n.shape[1]) // s
+        A = np.zeros((nI, nJ)); ADV = np.zeros((nI, nJ)); FAV = np.zeros((nI, nJ)); full = np.ones((nI, nJ))
+        KX = np.zeros(nI, int)
+        for i in range(nI):
+            r0 = i * s
+            latc = top - r0 * BLOCK - WIN / 2
+            kx = int(round(WIN / np.cos(np.radians(latc)) / BLOCK))
+            KX[i] = kx
+            band = lambda c: np.pad(np.cumsum(c[r0 + k] - c[r0]), (1, 0))
+            bA, bAdv, bFav, bOne = band(cA), band(cAdv), band(cFav), band(cOne)
+            j0 = np.arange(nJ) * s
+            valid = j0 + kx <= n.shape[1]
+            j0v = j0[valid]
+            A[i, valid] = bA[j0v + kx] - bA[j0v]
+            ADV[i, valid] = (bAdv[j0v + kx] - bAdv[j0v]) / np.where(A[i, valid] > 0, A[i, valid], 1)
+            FAV[i, valid] = (bFav[j0v + kx] - bFav[j0v]) / np.where(A[i, valid] > 0, A[i, valid], 1)
+            full[i, valid] = bOne[j0v + kx] - bOne[j0v]
     ok = A > 0.5 * full
     for crit, score in (("adverse", ADV), ("favourable", FAV), ("both", np.minimum(ADV, FAV))):
         sc = np.where(ok, score, -1).ravel()
@@ -49,11 +76,11 @@ for svc, f in SERVICES.items():
                 break
             i, j = divmod(idx, ADV.shape[1])
             y0 = top - i * STEP_DEG; x0 = left + j * STEP_DEG
-            cy, cx = y0 - WIN / 2, x0 + WIN / 2
+            cy, cx = y0 - WIN / 2, x0 + KX[i] * BLOCK / 2
             if any(abs(cy - p[0]) < 8 and abs(cx - p[1]) < 8 for p in picked):
                 continue
             picked.append((cy, cx))
-            rows.append(dict(service=svc, criterion=crit, lat_centre=round(cy, 1), lon_centre=round(cx, 1),
+            rows.append(dict(service=svc, criterion=crit, lat_centre=round(cy, 1), lon_centre=round(cx, 2),
                              pct_strong_adverse=round(100 * ADV[i, j], 1), pct_strong_favourable=round(100 * FAV[i, j], 1)))
 
 # nature access: Eckert IV, ~6 km blocks; window of about the same ground size, centres back to lon/lat
@@ -92,7 +119,8 @@ countries = countries.to_crs("EPSG:8857")
 
 
 def names(lat, lon):
-    w = gpd.GeoDataFrame(geometry=[box(lon - WIN / 2, lat - WIN / 2, lon + WIN / 2, lat + WIN / 2).segmentize(0.25)],
+    hx = WIN / 2 / np.cos(np.radians(lat)) if EQUAL else WIN / 2
+    w = gpd.GeoDataFrame(geometry=[box(lon - hx, lat - WIN / 2, lon + hx, lat + WIN / 2).segmentize(0.25)],
                          crs="EPSG:4326").to_crs("EPSG:8857")
     x = gpd.overlay(countries, w, how="intersection")
     x["a"] = x.area
@@ -104,7 +132,7 @@ def names(lat, lon):
 for r in rows:
     r["countries"] = names(r["lat_centre"], r["lon_centre"])
 
-out = ROOT / "outputs" / "tables" / "change_map_stats_native" / "inset_candidates.csv"
+out = ROOT / "outputs" / "tables" / "change_map_stats_native" / ("inset_candidates_equalground.csv" if EQUAL else "inset_candidates.csv")
 out.parent.mkdir(parents=True, exist_ok=True)
 df = pd.DataFrame(rows)
 df.to_csv(out, index=False)

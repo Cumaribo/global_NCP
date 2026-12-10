@@ -39,8 +39,7 @@ ggsave(file.path(out_root, "drivers", "heatmap_driver_overlap_pct.png"), p, widt
 
 # --- KS heatmap labelled with Cliff's Delta -------------------------------------------------------
 vars <- c(GHS_POP_E2020_GLOBE_sum = "Population", rast_gdpTot_1990_2020_30arcsec_2020_sum = "GDP (total)",
-          hdi_raster_predictions_2020_mean = "HDI", rast_adm1_gini_disp_2020_mean = "Income inequality (GINI)",
-          fields_mehrabi_2017_mean = "Field size")
+          hdi_raster_predictions_2020_mean = "HDI", rast_adm1_gini_disp_2020_mean = "Income inequality (GINI)")
 ks <- read_csv(file.path(data_dir(), "processed", "tables", "ks_results_hot_vs_non.csv"), show_col_types = FALSE) |>
   filter(service %in% names(services), var %in% names(vars)) |>
   mutate(service = factor(services[service], levels = services), var = factor(vars[var], levels = rev(vars)),
@@ -52,6 +51,6 @@ p <- ggplot(ks, aes(service, var, fill = D)) +
   scale_x_discrete(position = "top") +
   labs(x = NULL, y = NULL) + base_theme
 dir.create(file.path(out_root, "ks"), recursive = TRUE, showWarnings = FALSE)
-ggsave(file.path(out_root, "ks", "ks_heatmap.png"), p, width = 8, height = 3.2, dpi = 300, bg = "white")
+ggsave(file.path(out_root, "ks", "ks_heatmap.png"), p, width = 8, height = 2.8, dpi = 300, bg = "white")
 
 message("done")

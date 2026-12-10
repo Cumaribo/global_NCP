@@ -1,0 +1,17 @@
+panel,area,service,pct_strong_adverse,pct_strong_favourable
+A,"Southern Amazon (Mato Grosso, Pará)",n_export,23.1,2.3
+A,"Southern Amazon (Mato Grosso, Pará)",sed_export,47.0,1.1
+A,"Southern Amazon (Mato Grosso, Pará)",pollination,15.8,3.5
+A,"Southern Amazon (Mato Grosso, Pará)",nature_access,18.299999237060547,0.4000000059604645
+B,Argentine Chaco,n_export,33.2,3.1
+B,Argentine Chaco,sed_export,46.5,3.3
+B,Argentine Chaco,pollination,11.6,6.8
+B,Argentine Chaco,nature_access,10.600000381469727,1.100000023841858
+C,"Benin, Togo",n_export,5.1,28.6
+C,"Benin, Togo",sed_export,5.4,27.3
+C,"Benin, Togo",pollination,8.0,9.8
+C,"Benin, Togo",nature_access,4.099999904632568,4.099999904632568
+D,Northern Kazakhstan,n_export,7.1,13.5
+D,Northern Kazakhstan,sed_export,14.7,8.9
+D,Northern Kazakhstan,pollination,6.0,5.5
+D,Northern Kazakhstan,nature_access,21.100000381469727,0.30000001192092896

@@ -100,7 +100,7 @@ def shared_spc_legend(fig, axes, fontsize=11):
     cb = fig.colorbar(sm, ax=axes, orientation="horizontal", fraction=0.035, pad=0.03, aspect=60, shrink=0.6,
                       ticks=ticks)
     cb.ax.set_xticklabels([str(abs(t)) for t in ticks], fontsize=fontsize - 1)
-    cb.set_label("Change (SPC, %)", fontsize=fontsize)
+    cb.set_label("Relative change (%)", fontsize=fontsize)
     cb.ax.text(0, 1.6, "Favourable", transform=cb.ax.transAxes, ha="left", fontsize=fontsize, color=TEAL, fontweight="bold")
     cb.ax.text(1, 1.6, "Adverse", transform=cb.ax.transAxes, ha="right", fontsize=fontsize, color=ORANGE, fontweight="bold")
     return cb
