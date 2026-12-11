@@ -1,372 +1,332 @@
-# Geographic Analysis (WHERE) {#sec-where}
+# Where Change Concentrates (WHERE) {#sec-where}
 
-Building on the global trajectories in the previous chapter, focus now shifts to *where* ecosystem service provision is changing most intensely. Rather than asking where the largest total volumes were lost (which would simply highlight the world's most expansive ecosystems), we ask: where is change most severe *relative to the local baseline*?
+@sec-what described change everywhere. This chapter turns to hotspots: for each service, the 5% of
+10 km grid cells with the most adverse change, measured as SPC (@sec-methods). Hotspots are a rank,
+not a threshold, so each service has the same number of them relative to the cells where it is
+modelled, and they can be compared across services measured in different units.
 
-We identify **Hotspots** as the top 5% of all 10km grid cells globally by rank for each service, based on the magnitude of detrimental or beneficial Symmetric Percentage Change (SPC). By using a rank-based relative threshold, this approach places a small degraded grassland on equal footing with a large forest — any cell that experiences the most intense local change qualifies, regardless of its absolute service volume.
+Each group of cells, such as a region, income group or biome, is described in two ways:
 
-::: {.callout-note}
-The absolute hotspot map — where the largest *total volumes* of services changed — is not shown here because it is dominated by a handful of high-baseline ecosystems (Amazon, Congo Basin, Southeast Asian forests). This size-bias is precisely what SPC was designed to overcome; showing that map would contradict the core analytical choice.
+- **How often** hotspots occur in it: its **relative prevalence**, the group's share of a service's
+  hotspot cells divided by its share of the cells where the service is modelled. 1 means hotspots
+  occur in proportion to the group's area; 2 means twice as often; 0.5 means half as often.
+- **How severe** the change inside them is: the distribution of SPC within the group's hotspot cells.
+
+::: {.callout-tip collapse="true"}
+## Reading SPC values as ratios
+
+SPC is bounded between −200% and +200%, which makes large values hard to read. Converted to the ratio
+of the 2020 to the 1992 value, $(200 + SPC) / (200 - SPC)$:
+
+| SPC | 2020 value relative to 1992 |
+|---:|---|
+| −200% | Zero: the service disappeared |
+| −100% | One third |
+| −67% | Half |
+| 0% | Unchanged |
+| +67% | Twice |
+| +100% | Three times |
+| +124% | 4.3 times |
+| +200% | Appeared from zero |
+
+: {tbl-colwidths="[25,75]"}
+
+The conversion preserves order, so it also holds for medians.
 :::
 
-## Global Hotspot Distribution
-
-The map below shows the global distribution of percentage-based hotspots — the cells experiencing the most intense relative shifts in each service between 1992 and 2020.
-
-![Global distribution of percentage-based ecosystem service hotspots (top 5% of SPC change per service). Each dot represents a 10km cell flagged as a hotspot for at least one service.](../../../outputs/plots/maps/first_look_map_pct.png){#fig-map-pct width=100%}
-
-## Hotspot Coverage and Relative Intensity
-
-How much of each region's land area falls within a hotspot? And does that region carry a disproportionate burden relative to its global share of land area? Values greater than 1.0 in the relative intensity charts indicate a region is hosting more hotspot area than would be expected by chance given its size.
-
-::: {.panel-tabset}
-
-### By Income Group
-
-![](../../../outputs/plots/intensity/hotspot_coverage_income_grp.png){width=100%}
-
-![Relative intensity of hotspots by Income Group. Values > 1 indicate disproportionate burden.](../../../outputs/plots/intensity/hotspot_relative_intensity_income_grp.png){width=100%}
-
-### By World Bank Region
-
-![](../../../outputs/plots/intensity/hotspot_coverage_region_wb.png){width=100%}
-
-![Relative intensity of hotspots by World Bank Region. Values > 1 indicate disproportionate burden.](../../../outputs/plots/intensity/hotspot_relative_intensity_region_wb.png){width=100%}
-
-### By WWF Biome
-
-![](../../../outputs/plots/intensity/hotspot_coverage_wwf_biome.png){width=100%}
-
-![Relative intensity of hotspots by WWF Biome. Values > 1 indicate disproportionate burden.](../../../outputs/plots/intensity/hotspot_relative_intensity_wwf_biome.png){width=100%}
-
-:::
-
-## Compound Risk: Multi-Service Hotspots
-
-A single declining service is a concern; multiple co-occurring declines in the same grid cell represent severe compound risk — populations that lose several services simultaneously face compounding adaptive challenges. We refer to the count of overlapping negative hotspots in a single 10km cell as its **Hotness**.
-
-### Global Compound Risk Map
-
-![Global compound risk map (Hotness). Color intensity reflects the number of services simultaneously in decline in each 10km cell, capped at 4 for visual clarity.](../../../outputs/plots/maps/global_hotspot_count_heatmap_cap4_pct.png){#fig-hotness-map width=100%}
-
-### Hotness Distribution by Region
-
-::: {.panel-tabset}
-
-### By World Bank Region
-
-![Distribution of compound hotspot count (Hotness) by World Bank Region.](../../../outputs/plots/hotness_dist_region_wb.png){#fig-hotness-wb width=100%}
-
-### By Income Group
-
-![Distribution of compound hotspot count (Hotness) by Income Group.](../../../outputs/plots/hotness_dist_income_grp.png){#fig-hotness-income width=100%}
-
-### By WWF Biome
-
-![Distribution of compound hotspot count (Hotness) by WWF Biome.](../../../outputs/plots/hotness_dist_wwf_biome.png){#fig-hotness-biome width=100%}
-
-:::
-
-## Hotspot Magnitude by Service Type
-
-The previous section established *where* hotspots are concentrated and which groups bear a disproportionate share. This section asks a complementary question: within those hotspot cells, how severe is the change? A region can have many hotspots that are moderately degraded, or few hotspots that are severely degraded — the geographic distribution alone cannot distinguish these cases.
-
-::: {.callout-note}
-**How to read these charts**
-
-Each chart shows the distribution of Symmetric Percentage Change (SPC) values **for hotspot cells only** (the top 5% most intense globally, per service) within each analytical group.
-
-- **The box** spans the interquartile range (IQR: 25th–75th percentile of hotspot intensities within the group)
-- **The median line** = the typical intensity of a hotspot cell in that group
-- **Whiskers** extend to 1.5× IQR; points beyond are individual outlier cells
-- **Color intensity** scales with median severity — darker red = more severe change
-- **Wide box** = high variability: some cells near the top-5% threshold, others far beyond it; hotspot severity is not uniform within the group
-- **Narrow box** = hotspot intensities are consistently high throughout the group
-- **Important**: all cells shown are already in the global top 5% — even the "lightest" boxes represent severe change relative to the rest of the world
-
-Direction of change differs by service: negative SPC = declining provision (worse for Pollination, Nature Access); positive SPC = increasing export/risk (worse for N_export, Sed_export, C_Risk).
-:::
-
-::: {.callout-note style="font-size: 0.85em;"}
-**Updated 2026-09-08**: this used to be split into three parallel tabs per grouping (volumetric/coastal/retention-ratio services) — dropped as part of the B8 pipeline consolidation (`archive/docs/pipeline_reference.md` row B8) once all 5 hotspot-defining services became benefit-framed and each facet already uses `free_y`, so no information was lost by consolidating. The three-way split files (`boxplots_{volumetric,coastal,ratios}_pct.png`) still exist on disk but are orphaned pre-consolidation output — the single `boxplots_pct.png` per grouping below is the current, correct asset.
-:::
-
-::: {.panel-tabset}
-
-### By Income Group
-
-![SPC distribution of hotspot cells (top 5% globally per service) by income group, all 5 hotspot-defining services.](../../../outputs/plots/boxplots_unified/income_grp/boxplots_pct.png){width=100%}
-
-### By World Bank Region
-
-![SPC distribution of hotspot cells by World Bank region. Latin America & Caribbean shows the widest and most intense boxes for Nature Access and Pollination — hotspot severity is both high and highly variable, with some cells approaching complete functional loss (SPC near −200%).](../../../outputs/plots/boxplots_unified/region_wb/boxplots_pct.png){width=100%}
-
-### By WWF Biome
-
-![SPC distribution of hotspot cells by WWF biome.](../../../outputs/plots/boxplots_unified/WWF_biome/boxplots_pct.png){width=100%}
-
-:::
-
-## Summary Statistics
-
-Each table below is fully filterable and sortable:
-
-- **Filter**: type in the box below any column header — partial match, case-insensitive
-- **Compare multiple values**: use `|` as OR in any text column — e.g. `Brazil|Indonesia` shows both; `Mangrov|Flooded` shows both biomes; `Pollin|C_Risk` shows two services
-- **Sort**: click any column header to toggle ascending / descending; numeric columns sort numerically
-- **Combine**: filters and sort stack — e.g. `Brazil|Indonesia` in Country + `Mangroves` in Biome + sort Relative Intensity ↓ compares both countries' Mangrove burden directly
-- **Page size**: selector at bottom-left — 10 / 25 / 50 / 100 rows
-
-```{r load-tables}
+```{r setup-where}
 #| include: false
-#| cache: true
-library(readr)
-library(dplyr)
-library(tidyr)
-library(sf)
-library(knitr)
+library(dplyr); library(readr); library(tidyr); library(sf)
 source("../../../R/paths.R")
+svc_lab <- c(N_export = "Nitrogen export", Sed_export = "Sediment export", C_Risk = "Coastal risk",
+             Pollination = "Pollination", Nature_Access = "Nature access")
+hot <- st_read(file.path(data_dir(), "processed", "hotspots", "pct", "global", "hotspots_global_pct.gpkg"),
+               query = paste("SELECT grid_fid, hotspot_count, region_wb, income_grp, WWF_biome, nev_name,",
+                             paste(names(svc_lab), collapse = ", "), "FROM hotspots_global_pct"),
+               quiet = TRUE) |> st_drop_geometry()
+n_eval <- 1372621
+```
 
-has_reactable <- requireNamespace("reactable", quietly = TRUE)
-if (has_reactable) {
-  library(reactable)
-  # OR-filter: separate terms with | (e.g. "Brazil|Indonesia" matches either)
-  .or_filter <- JS("function(rows, columnId, filterValue) {
-    const terms = filterValue.split('|').map(t => t.trim().toLowerCase()).filter(t => t.length > 0);
-    if (terms.length === 0) return rows;
-    return rows.filter(row => {
-      const val = String(row.values[columnId] || '').toLowerCase();
-      return terms.some(t => val.includes(t));
-    });
-  }")
+## The hotspot map
+
+`r format(nrow(hot), big.mark = ",")` cells, `r sprintf("%.1f%%", 100 * nrow(hot) / n_eval)` of the
+evaluated cells, are a hotspot for at least one service. They cluster in space (@fig-hotspot-map), and
+where several services decline together the map darkens: the southern Amazon, Central America, Sumatra
+and Borneo, southeastern China and southeastern Australia.
+
+![Hotspots of ecosystem service decline, 1992 to 2020: the number of services for which each 10 km cell is among the 5% most adverse cells.](../../../outputs/plots/maps/global_hotspot_count_heatmap_cap4_pct.png){#fig-hotspot-map width="100%"}
+
+```{r}
+#| label: tbl-hotspot-overlap
+#| tbl-cap: "Hotspot cells by the number of services for which they are a hotspot."
+#| echo: false
+hot |> count(`Services` = hotspot_count, name = "Cells") |>
+  mutate(`Share of hotspot cells` = sprintf("%.1f%%", 100 * Cells / sum(Cells)),
+         Cells = format(Cells, big.mark = ",")) |>
+  knitr::kable(align = c("c", "r", "r"))
+```
+
+Most hotspot cells are a hotspot for one service only. Multi-service hotspots matter because the
+people near them face several declines at once, and because they reach more people
+(@sec-who).
+
+## How often: relative prevalence
+
+::: {.panel-tabset}
+
+## World Bank region
+
+![Relative prevalence of hotspots by World Bank region, land-based services. Values above 1 indicate a region holds more hotspot cells than expected given its size.](../../../outputs/plots/intensity/hotspot_relative_intensity_region_wb.png){#fig-prev-region width="100%"}
+
+For the four land-based services, hotspots are most over-represented in **Latin America & Caribbean**
+(relative prevalence 1.9 on average, 2.6 for sediment export) and **East Asia & Pacific** (1.3), and
+most under-represented in Europe & Central Asia, North America and the Middle East & North Africa (0.5
+to 0.6). Sub-Saharan Africa is close to its share (1.0).
+
+## Income group
+
+![Relative prevalence of hotspots by income group, land-based services.](../../../outputs/plots/intensity/hotspot_relative_intensity_income_grp.png){#fig-prev-income width="100%"}
+
+Hotspots are more frequent in lower-income countries. Lower-middle-income countries hold 15.6% of the
+land but 21% of hotspot cells (25% for nature access); high-income OECD countries hold 25% of the land
+and 15% of hotspot cells. Per unit area, hotspots are about 2.3 times as frequent in
+lower-middle-income as in high-income OECD countries.
+
+## Biome
+
+![Relative prevalence of hotspots by WWF biome, land-based services.](../../../outputs/plots/intensity/hotspot_relative_intensity_wwf_biome.png){#fig-prev-biome width="100%"}
+
+Tropical & subtropical moist broadleaf forests have the highest relative prevalence (2.3 on average,
+3.0 for sediment export: 45% of sediment export hotspots on 15% of the area), followed by tropical &
+subtropical coniferous forests (2.0) and mangroves (1.8).
+
+:::
+
+## How severe: change inside hotspots
+
+Every hotspot is already past the global cutoff for its service, so these distributions show how far
+past it the typical hotspot goes. Compare boxes within a service, not across services.
+
+::: {.panel-tabset}
+
+## World Bank region
+
+![SPC within hotspot cells by World Bank region. Boxes show the median and interquartile range; darker boxes indicate larger median change within each service.](../../../outputs/plots/boxplots_unified/region_wb/boxplots_pct.png){#fig-sev-region width="100%"}
+
+- **Nitrogen export** varies moderately: medians from +37% in North America to +57% in the Middle East
+  & North Africa. Regions differ in how often hotspots occur more than in how severe they are.
+- **Latin America & Caribbean** combines the most frequent hotspots with the largest change inside
+  them for sediment export (median +130%) and pollination (relative prevalence 2.0, median −99%).
+- **The Middle East & North Africa** is the opposite for nature access: hotspots are only slightly
+  over-represented (1.1), but the loss inside them is the most severe of any region (median −200%),
+  and half of them (51%) lost nature access entirely.
+
+## Income group
+
+![SPC within hotspot cells by income group.](../../../outputs/plots/boxplots_unified/income_grp/boxplots_pct.png){#fig-sev-income width="100%"}
+
+Nature access losses inside hotspots are deepest in lower-middle-income countries: a median SPC of
+−109%, against −62% in high-income OECD countries, with 22% of their nature access hotspots losing
+access entirely, against 8%.
+
+## Biome
+
+![SPC within hotspot cells by WWF biome.](../../../outputs/plots/boxplots_unified/WWF_biome/boxplots_pct.png){#fig-sev-biome width="100%"}
+
+- Sediment export in tropical moist forests: median +124%, so export in a typical hotspot in 2020 was
+  4.3 times its 1992 level.
+- Pollination in tropical coniferous forests: median −102%, about two thirds of provision lost.
+- Nature access in deserts: median −169%, over 90% lost, and 42% of these hotspots lost access
+  entirely.
+
+:::
+
+## Frequent or severe: two ways to set priorities
+
+Frequency and severity point to different places, and each supports a different way of setting
+priorities:
+
+- **Frequent and severe.** Tropical moist forests hold three times their area share of sediment
+  export hotspots, and export in a typical one quadrupled. Tropical coniferous forests hold three
+  times their share of pollination hotspots (relative prevalence 3.0), and pollination fell by two
+  thirds in the typical one.
+- **Rare but severe.** Deserts hold half their area share of nature access hotspots (0.47), but a
+  typical one lost over 90% of its provision and 42% lost it entirely. Flooded grasslands and savannas
+  combine both for nature access (1.8, median −132%, 34% total loss).
+- **Same severity everywhere.** For nitrogen export, a typical hotspot rose by 35% to 55% in every
+  biome: biomes differ in how many hotspots they have, not in how much export rose.
+
+Going where hotspots are frequent reaches the most cells and the most co-benefits; going where they
+are rare but severe reaches places where the service is lost outright. A total loss can mean little
+in absolute terms, though. The tropical coniferous cells that lost all their pollination had almost
+none in 1992 (median 0.005 people fed per hectare, against 3.98 for the biome).
+
+## Coastal risk hotspots
+
+Coastal risk exists only along the coast, so its relative prevalence is measured against coastal
+cells and reported by region and income group; a coastal cell's biome describes the land behind it,
+not the coast.
+
+::: {layout-ncol=1}
+![Relative prevalence of coastal risk hotspots against coastal cells.](../../../outputs/plots/intensity/hotspot_relative_intensity_coastal_risk.png){#fig-prev-coastal width="75%"}
+
+![SPC of coastal risk within its hotspot cells.](../../../outputs/plots/boxplots_unified/coastal_risk/boxplots_pct.png){#fig-sev-coastal width="75%"}
+:::
+
+- Coastal risk hotspots are over-represented in South Asia (1.8), Sub-Saharan Africa (1.4) and on
+  low-income coasts (1.3), and under-represented in North America (0.6).
+- Unlike the land-based services, they are slightly over-represented on high-income OECD coasts (1.1)
+  and under-represented on lower-middle-income coasts (0.8).
+- Changes inside them are small, with medians between 1% and 2.5% in every group. The two groups where
+  hotspots are most over-represented also have the largest increases: low-income coasts (median
+  +2.3%) and South Asia (+2.2%). Sub-Saharan Africa has more hotspots but not more severe ones
+  (+1.4%).
+
+About 40% of coastal risk hotspots fall in coastal cells that the region and income-group layers do not
+cover, mostly on the coastal edge, so these group results rest on about 60% of the hotspots.
+
+## Relative or absolute: the hotspot set depends on the metric
+
+Ranking cells by absolute change instead of SPC, with the same 5% rule, selects a partly different set
+of hotspots (@tbl-metric-profile). Both sets are the same size, so the overlap reads the same either
+way round.
+
+```{r}
+#| label: tbl-metric-profile
+#| tbl-cap: "Hotspots selected by relative change (SPC) and by absolute change, land-based services. Overlap: share of SPC hotspots that are also absolute-change hotspots. 1992 level: median 1992 value of the cells that are a hotspot under absolute change only, divided by that of the cells that are a hotspot under SPC only. People: GHS-POP 2020 living in the cells that are a hotspot under one metric only."
+#| echo: false
+read_csv("../../../outputs/tables/hotspot_metric_overlap_profile.csv", show_col_types = FALSE) |>
+  arrange(desc(overlap_pct)) |>
+  transmute(Service = service,
+            Overlap = sprintf("%.0f%%", overlap_pct),
+            `1992 level, absolute-only vs SPC-only` = paste0(format(signif(baseline_abs_only / baseline_spc_only, 2),
+                                                                    big.mark = ","), " times higher"),
+            `People, SPC-only` = sprintf("%.0f M", people_M_spc_only),
+            `People, absolute-only` = sprintf("%.0f M", people_M_abs_only),
+            `Main region, SPC-only` = top_region_spc_only,
+            `Main region, absolute-only` = top_region_abs_only) |>
+  knitr::kable(align = c("l", "r", "r", "r", "r", "l", "l"))
+```
+
+The two metrics answer different questions. Cells that are a hotspot only by SPC lost a large share of
+a small baseline: frontier and low-provision landscapes such as the Amazon, boreal forests and
+drylands, mostly in Latin America & Caribbean and Sub-Saharan Africa. Cells that are a hotspot only by
+absolute change lost large amounts in high-provision, densely used landscapes such as mountain ranges,
+East Asia and Europe, with two to ten times more people. The metric changes who counts as exposed, not
+only where hotspots are. This book, like the paper, uses SPC (@sec-methods).
+
+![Sediment export hotspots by relative change (SPC) and absolute change: hotspots under SPC only lie in the Amazon, boreal forests and drylands; hotspots under absolute change only lie along mountain ranges and in East Asia.](../../presentations/images/metric_overlap_sed_export.png){#fig-metric-sed width="90%"}
+
+Coastal risk is left out: as an index bounded between about 1 and 5, its relative and absolute change
+rank shoreline cells almost identically (97% overlap).
+
+## Explore the numbers
+
+The tables below hold the full results for every group, including each country. Type in the box to
+filter (use `|` for several terms, for example `Brazil|Indonesia`) and click a column header to sort.
+Groups with fewer than 100 cells (10,000 km²), mostly small islands, are left out of the prevalence
+table: a single hotspot cell gives them extreme values.
+
+```{r}
+#| include: false
+filter_table <- function(df, id, placeholder) {
+  html <- knitr::kable(df, format = "html", table.attr = sprintf('id="%s" class="table table-sm filterable"', id))
+  cat("\n\n```{=html}\n",
+      sprintf('<input class="form-control form-control-sm tbl-filter" data-target="%s" placeholder="%s" style="margin-bottom:0.5em">\n', id, placeholder),
+      '<div style="max-height:480px;overflow-y:auto">\n', html, '\n</div>\n```\n\n', sep = "")
 }
-
-# ── one-dimensional summary tables ──────────────────────────────────────────
-area_stats <- read_csv(
-  file.path(data_dir(), "processed", "tables", "hotspot_area_stats.csv"),
-  show_col_types = FALSE
-)
-
-hotness_stats <- read_csv(
-  file.path(data_dir(), "processed", "tables", "hotspot_multiservice_stats.csv"),
-  show_col_types = FALSE
-)
-
-area_tbl <- area_stats %>%
-  select(grouping_var, service, group, n_total, n_hot, pct_area, pct_share, expected_share, relative_intensity) %>%
-  rename(
-    Grouping                 = grouping_var,
-    Service                  = service,
-    `Geographic Unit`        = group,
-    `Total Cells`            = n_total,
-    `Hotspot Cells`          = n_hot,
-    `% Hotspot Area`         = pct_area,
-    `% Global Hotspot Share` = pct_share,
-    `Expected Share (%)`     = expected_share,
-    `Relative Intensity`     = relative_intensity
-  ) %>%
-  mutate(across(where(is.double), ~ round(.x, 2))) %>%
-  arrange(desc(`Relative Intensity`))
-
-hotness_tbl <- hotness_stats %>%
-  select(grouping, group, mean_hotspots, pct_multi, n_pixels) %>%
-  rename(
-    Grouping                    = grouping,
-    `Geographic Unit`           = group,
-    `Mean Overlapping Services` = mean_hotspots,
-    `% Multi-Service Cells`     = pct_multi,
-    `Total Cells`               = n_pixels
-  ) %>%
-  mutate(across(where(is.double), ~ round(.x, 3))) %>%
-  arrange(desc(`Mean Overlapping Services`))
-
-# ── cross-dimensional table: country × biome × service ──────────────────────
-# Fixed 2026-09-08: was the pre-redesign 8-service list including 3 ratio columns
-# (C_Risk_Red_Ratio, N_Ret_Ratio, Sed_Ret_Ratio) that no longer exist in
-# hotspots_global_pct.gpkg as of the 2026-09-03 reversal -- this SELECT would error.
-# This qmd doesn't source R/service_config.R, so hardcoded directly (same documented
-# exception pattern as paper_draft_5service.qmd's own tbl-cliffs-delta chunk) -- keep
-# in sync with that file's SERVICE_AMOUNTS if services ever change.
-.svc_cols <- c("C_Risk", "Pollination", "Nature_Access", "Sed_export", "N_export")
-
-.sql <- paste0(
-  "SELECT grid_fid, nev_name, WWF_biome, region_wb, income_grp, ",
-  paste(.svc_cols, collapse = ", "),
-  " FROM hotspots_global_pct"
-)
-
-.gpkg <- file.path(data_dir(), "processed", "hotspots", "pct", "global",
-                   "hotspots_global_pct.gpkg")
-
-cells <- st_read(.gpkg, query = .sql, quiet = TRUE) %>%
-  st_drop_geometry()
-
-# pivot to long: one row per cell × service
-cells_long <- cells %>%
-  pivot_longer(cols = all_of(.svc_cols), names_to = "Service", values_to = "is_hot") %>%
-  mutate(is_hot = as.integer(!is.na(is_hot) & is_hot > 0))
-
-# global totals per service (denominator for relative intensity)
-.global <- cells_long %>%
-  group_by(Service) %>%
-  summarise(global_n_hot   = sum(is_hot),
-            global_n_total = n(), .groups = "drop")
-
-cross_tbl <- cells_long %>%
-  group_by(Country = nev_name, Biome = WWF_biome, `WB Region` = region_wb,
-           `Income Group` = income_grp, Service) %>%
-  summarise(n_hot   = sum(is_hot),
-            n_total = n(), .groups = "drop") %>%
-  left_join(.global, by = "Service") %>%
-  mutate(
-    `% Hotspot Area`       = round(n_hot / n_total * 100, 1),
-    `% of Global Hotspots` = round(n_hot  / global_n_hot   * 100, 2),
-    `Expected Share (%)`   = round(n_total / global_n_total * 100, 2),
-    `Relative Intensity`   = round(
-      (n_hot / global_n_hot) / (n_total / global_n_total), 2)
-  ) %>%
-  filter(!is.na(Country), !is.na(Biome), !is.na(Service), n_hot > 0) %>%
-  select(Country, Biome, `WB Region`, `Income Group`, Service,
-         `Hotspot Cells` = n_hot, `Total Cells` = n_total,
-         `% Hotspot Area`, `% of Global Hotspots`,
-         `Expected Share (%)`, `Relative Intensity`) %>%
-  arrange(desc(`Relative Intensity`))
+group_lab <- c(region_wb = "World Bank region", income_grp = "Income group",
+               WWF_biome = "Biome", nev_name = "Country")
+fmt_n <- function(x) format(x, big.mark = ",")
 ```
 
 ::: {.panel-tabset}
 
-### Hotspot Area Coverage
-
-**Relative Intensity** > 1 means a unit hosts more hotspot area than its land share would predict. Default: sorted by Relative Intensity descending across all groupings — type `income_grp`, `region_wb`, `wwf_biome`, or `nev_name` in the Grouping filter to narrow.
+## Relative prevalence
 
 ```{r}
-#| label: tbl-area
 #| echo: false
-if (has_reactable) {
-  reactable(
-    area_tbl,
-    filterable        = TRUE,
-    searchable        = TRUE,
-    defaultSorted     = list("Relative Intensity" = "desc"),
-    defaultPageSize   = 25,
-    showPageSizeOptions = TRUE,
-    pageSizeOptions   = c(10, 25, 50, 100),
-    striped           = TRUE,
-    highlight         = TRUE,
-    compact           = TRUE,
-    columns = list(
-      `Grouping`                 = colDef(minWidth = 110, filterMethod = .or_filter),
-      `Service`                  = colDef(minWidth = 140, filterMethod = .or_filter),
-      `Geographic Unit`          = colDef(minWidth = 160, filterMethod = .or_filter),
-      `Total Cells`              = colDef(format = colFormat(separators = TRUE), minWidth = 100),
-      `Hotspot Cells`            = colDef(format = colFormat(separators = TRUE), minWidth = 110),
-      `% Hotspot Area`           = colDef(format = colFormat(suffix = "%", digits = 2), minWidth = 110),
-      `% Global Hotspot Share`   = colDef(format = colFormat(suffix = "%", digits = 2), minWidth = 150),
-      `Expected Share (%)`       = colDef(format = colFormat(suffix = "%", digits = 2), minWidth = 130),
-      `Relative Intensity`       = colDef(
-        minWidth = 130,
-        style = function(value) {
-          color <- if (is.numeric(value) && value > 1) "#8b1a1a" else "#1a5276"
-          list(color = color, fontWeight = "bold")
-        }
-      )
-    )
-  )
-} else {
-  kable(head(area_tbl, 25), caption = "Hotspot Area Coverage — install `reactable` for interactive filtering")
-}
+#| results: asis
+read_csv(file.path(data_dir(), "processed", "tables", "hotspot_area_stats.csv"), show_col_types = FALSE) |>
+  filter(n_hot > 0, n_total >= 100) |>
+  arrange(match(grouping_var, names(group_lab)), desc(relative_intensity)) |>
+  transmute(Grouping = group_lab[grouping_var], Group = group, Service = svc_lab[service],
+            `Hotspot cells` = fmt_n(n_hot), `Cells` = fmt_n(n_total),
+            `Share of hotspots` = round(pct_share, 2), `Share of cells` = round(expected_share, 2),
+            `Relative prevalence` = round(relative_intensity, 2)) |>
+  filter_table("tbl-prev-all", "Filter, e.g. Brazil|Indonesia or Country")
 ```
 
-### Compound Risk Summary
-
-**Mean Overlapping Services** = average number of services simultaneously in hotspot in each cell. Higher values signal more severe compound risk. Default: sorted descending across all groupings.
+## Change inside hotspots
 
 ```{r}
-#| label: tbl-hotness
 #| echo: false
-if (has_reactable) {
-  reactable(
-    hotness_tbl,
-    filterable        = TRUE,
-    searchable        = TRUE,
-    defaultSorted     = list("Mean Overlapping Services" = "desc"),
-    defaultPageSize   = 25,
-    showPageSizeOptions = TRUE,
-    pageSizeOptions   = c(10, 25, 50, 100),
-    striped           = TRUE,
-    highlight         = TRUE,
-    compact           = TRUE,
-    columns = list(
-      `Grouping`                    = colDef(minWidth = 110, filterMethod = .or_filter),
-      `Geographic Unit`             = colDef(minWidth = 160, filterMethod = .or_filter),
-      `Mean Overlapping Services`   = colDef(format = colFormat(digits = 3), minWidth = 175),
-      `% Multi-Service Cells`       = colDef(format = colFormat(suffix = "%", digits = 2), minWidth = 155),
-      `Total Cells`                 = colDef(format = colFormat(separators = TRUE), minWidth = 100)
-    )
-  )
-} else {
-  kable(hotness_tbl, caption = "Compound Risk Summary — install `reactable` for interactive filtering")
-}
-```
-
-### Country × Biome (Cross-dimensional)
-
-Filter by multiple dimensions simultaneously. Use `|` in any column to compare multiple values at once — e.g. `Brazil|Indonesia` in **Country** + `Mangroves` in **Biome** shows both countries' Mangrove hotspots side by side, sorted by Relative Intensity so you can rank them directly. **Relative Intensity** > 1 (red) means over-represented vs. global baseline for that service. Only combinations with ≥1 hotspot cell are shown (row count will update on next render — the pre-2026-09-08 "3,553 rows" figure was computed against the 8-service query fixed above and is no longer accurate).
-
-```{r}
-#| label: tbl-cross
-#| echo: false
-if (has_reactable) {
-  reactable(
-    cross_tbl,
-    filterable        = TRUE,
-    searchable        = TRUE,
-    defaultSorted     = list("Relative Intensity" = "desc"),
-    defaultPageSize   = 25,
-    showPageSizeOptions = TRUE,
-    pageSizeOptions   = c(10, 25, 50, 100),
-    striped           = TRUE,
-    highlight         = TRUE,
-    compact           = TRUE,
-    columns = list(
-      Country              = colDef(minWidth = 140, filterMethod = .or_filter),
-      Biome                = colDef(minWidth = 200, filterMethod = .or_filter),
-      `WB Region`          = colDef(minWidth = 160, filterMethod = .or_filter),
-      `Income Group`       = colDef(minWidth = 140, filterMethod = .or_filter),
-      Service              = colDef(minWidth = 140, filterMethod = .or_filter),
-      `Hotspot Cells`      = colDef(format = colFormat(separators = TRUE), minWidth = 110),
-      `Total Cells`        = colDef(format = colFormat(separators = TRUE), minWidth = 100),
-      `% Hotspot Area`     = colDef(format = colFormat(suffix = "%", digits = 1), minWidth = 115),
-      `% of Global Hotspots` = colDef(format = colFormat(suffix = "%", digits = 2), minWidth = 145),
-      `Expected Share (%)`   = colDef(format = colFormat(suffix = "%", digits = 2), minWidth = 130),
-      `Relative Intensity`   = colDef(
-        minWidth = 130,
-        style = function(value) {
-          color <- if (is.numeric(value) && value > 1) "#8b1a1a" else "#1a5276"
-          list(color = color, fontWeight = "bold")
-        }
-      )
-    )
-  )
-} else {
-  kable(head(cross_tbl, 25),
-        caption = "Cross-dimensional hotspot summary — install `reactable` for interactive filtering")
-}
+#| results: asis
+read_csv("../../../outputs/tables/hotspot_spc_within_hotspots.csv", show_col_types = FALSE) |>
+  arrange(match(grouping_var, names(group_lab)), group) |>
+  transmute(Grouping = group_lab[grouping_var], Group = group, Service = svc_lab[service],
+            `Hotspot cells` = fmt_n(n), `Median SPC` = round(median, 1),
+            `Q1` = round(q1, 1), `Q3` = round(q3, 1),
+            `Share lost entirely` = sprintf("%.0f%%", 100 * share_total_loss)) |>
+  filter_table("tbl-sev-all", "Filter, e.g. Deserts or Nature access")
 ```
 
 :::
+
+```{=html}
+<script>
+document.querySelectorAll('.tbl-filter').forEach(function (box) {
+  box.addEventListener('input', function () {
+    var terms = box.value.toLowerCase().split('|').map(function (t) { return t.trim(); }).filter(Boolean);
+    document.querySelectorAll('#' + box.dataset.target + ' tbody tr').forEach(function (row) {
+      var text = row.textContent.toLowerCase();
+      row.style.display = (terms.length === 0 || terms.some(function (t) { return text.indexOf(t) >= 0; })) ? '' : 'none';
+    });
+  });
+});
+document.querySelectorAll('table.filterable thead th').forEach(function (th, i) {
+  th.style.cursor = 'pointer';
+  th.addEventListener('click', function () {
+    var table = th.closest('table'), body = table.querySelector('tbody');
+    var col = Array.prototype.indexOf.call(th.parentNode.children, th);
+    var asc = th.dataset.dir !== 'asc'; th.dataset.dir = asc ? 'asc' : 'desc';
+    var rows = Array.prototype.slice.call(body.rows);
+    rows.sort(function (a, b) {
+      var x = a.cells[col].textContent.replace(/[,%]/g, ''), y = b.cells[col].textContent.replace(/[,%]/g, '');
+      var nx = parseFloat(x), ny = parseFloat(y);
+      var c = (!isNaN(nx) && !isNaN(ny)) ? nx - ny : x.localeCompare(y);
+      return asc ? c : -c;
+    });
+    rows.forEach(function (r) { body.appendChild(r); });
+  });
+});
+</script>
+```
 
 ## Summary
 
+- 13.8% of the evaluated cells are a hotspot for at least one service, and hotspots cluster in space.
+- For the land-based services, hotspots are most frequent in Latin America & Caribbean and East Asia &
+  Pacific, in tropical forests, and in lower-middle-income countries (about 2.3 times as frequent per
+  unit area as in high-income OECD countries).
+- How often hotspots occur and how severe they are point to different places: the Middle East & North
+  Africa has few nature access hotspots, but they are the most severe.
+- Coastal risk hotspots are over-represented in South Asia, Sub-Saharan Africa and on low-income coasts,
+  with small changes everywhere.
+- Relative and absolute change select partly different hotspots, in different landscapes and with
+  different numbers of people.
+
+@sec-who asks who lives in and depends on these places.
+
 ::: {.callout-note}
-**Five structural patterns from the hotspot geography analysis:**
+## Open questions
 
-1. **Burden is not proportional to land area.** The relative intensity charts show that many regions host far more hotspot area than their land share would predict — Sub-Saharan Africa, South Asia, and parts of Latin America consistently exceed 1.0 across multiple services.
-
-2. **Lower-middle income countries carry the sharpest per-unit burden.** This income group shows the highest relative hotspot intensity across most services — holding roughly 1.8 times the share of hotspots, relative to its land area, that high-income OECD countries do — making it the single most important socioeconomic risk group in geographic terms.
-
-3. **Biomes diverge sharply.** Mangroves stand out, holding roughly 4.5 times more hotspot area than their global extent would predict, followed distantly by Tropical & Subtropical Moist Broadleaf Forest (roughly 2 times, the next-highest biome). By contrast, boreal forests, deserts, and tundra hold less hotspot area than their extent would predict — suggesting that the speed of tropical ecosystem change far outpaces what biome area alone would predict.
-
-4. **Compound risk (Hotness) follows the same tropical gradient.** Cells experiencing simultaneous decline in multiple services concentrate in tropical forest and savanna biomes rather than distributing randomly across the hotspot map. This geographic co-occurrence of multi-service failure defines the highest-urgency zones for intervention.
-
-5. **Hotspot magnitude varies by service and region.** The boxplots above show that hotspot cells are not uniform — some regions or biomes show tightly clustered SPC values (moderate, consistent change) while others show long right tails (a small number of cells with very large functional shifts). This heterogeneity matters for prioritization: the same relative intensity score can mask very different underlying dynamics.
+- **Nature access in drylands:** the −200% median in the Middle East & North Africa and the deep
+  losses in deserts could partly reflect ESA CCI switching cells between sparse vegetation and bare
+  ground, which removes natural habitat without a change on the ground. Not yet tested.
+- **Coastal coverage:** about 40% of coastal risk hotspots fall outside the region and income-group
+  layers (45% for biomes).
+- **Metric comparison:** @tbl-metric-profile and @fig-metric-sed are not in the paper, which reports
+  only the overlap. Its people counts use GHS-POP 2020 living in the cells, not the LandScan exposure
+  counts of @sec-who.
 :::
