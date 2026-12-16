@@ -588,7 +588,7 @@ Change on the native pixels (300 m; 2 km for nature access), shown as adverse or
 
 ---
 
-## WHAT: The case of Polliation
+## WHAT: The case of Pollination
 
 ::: {.columns style="font-size: 0.74em; align-items: center;"}
 ::: {.column width="44%"}
@@ -626,15 +626,15 @@ A change in the *favourable* direction is not always good news. Each variable ne
 
 ## WHAT: Coastal Risk
 
-![Points where coastal risk changed by at least 1% (SPC). Orange = increase, teal = decrease.](../../outputs/plots/maps/coastal_risk_change_zooms.png){height="530px" fig-align="center"}
+![Points where coastal risk changed by at least 1% (SPC). Orange = increase, teal = decrease. H: mean change by World Bank region.](../../outputs/plots/maps/coastal_risk_change_zooms_with_regions.png){height="530px" fig-align="center"}
 
 ::: {.small-note}
-Windows chosen by **population**, not by change intensity: A-D are densely populated coasts where risk rose, E-F where it fell.
+Windows chosen by **population**, not by change intensity: B-E are densely populated coasts where risk rose, F-G where it fell. Regional means are small (+0.02% to +0.07% in six regions, −0.12% in South Asia) because increases and decreases offset each other.
 :::
 
 ::: {.notes}
 - Coastal risk changed at 4.6% of 1.37 M shoreline points, and changes are small (within about ±18% SPC).
-- Increases and decreases are spread along most coastlines in similar numbers (23,591 rose and 21,111 fell by at least 1%).
+- Increases and decreases are spread along most coastlines in similar numbers (23,591 rose and 21,111 fell by at least 1%). Panel H shows the mean change by World Bank region: small, because the two directions offset each other.
 - Panels: New York/New Jersey, Nile delta, Istanbul/Sea of Marmara, Manila Bay (rose); Pearl River delta, Gulf of Kutch (fell).
 - How the windows were chosen (rule in scripts/mapping/make_coastal_risk_zooms.R, 10-05): coastal 5-degree boxes ranked by the people (GHS-POP 2020) living in cells where coastal risk changed by 1% or more. A-D: the most populated boxes where it rose, one per continent; E-F: the two most populated where it fell. Ranking by size of change would have picked empty coasts, since changes are small and rises and falls are spread along most coastlines; ranking by people ties the figure to exposure. E-F show that risk did not only go up.
 - If asked whether these are exactly the top boxes: approximately. A quick recompute on the 10 km grid puts Manila, New York/New Jersey, Istanbul and the Nile delta near the top, but Mumbai (6.5 M people) edges Manila (6.4 M), Lagos (3.5 M) edges the Nile delta (3.2 M), and Bangladesh (2.2 M) ranks above the Gulf of Kutch (about 1.9 M) for decreases. The differences are small and may come from box alignment or shoreline points vs grid cells; the original ranking was not saved. Safe wording: "densely populated coasts where risk rose or fell".
@@ -645,7 +645,7 @@ Windows chosen by **population**, not by change intensity: A-D are densely popul
 ## WHERE: Hotspots Cluster in Latin America and East Asia {.tight-figs}
 
 ::: {.small-note}
-*189,932 hotspot cells (13.8% of 1.37 M evaluated cells)*
+*189,932 hotspot cells (13.8% of 1.37 M evaluated cells). The 5% of cells in each service's hotspots hold 46% (sediment export) to 96% (coastal risk) of its adverse change.*
 :::
 
 ![](images/hotspot_map_legend.png){height="385px" fig-align="center" fig-alt="Number of overlapping hotspots per 10 km cell"}
@@ -654,6 +654,7 @@ Windows chosen by **population**, not by change intensity: A-D are densely popul
 
 ::: {.notes}
 - Hotspots cluster in space; they are not random scatter.
+- Why look at hotspots at all: the 5% of cells with the most adverse change hold 66% of the adverse change in nitrogen export, 46% in sediment export, 96% in coastal risk, 49% in pollination and 68% in nature access (summed in each service's units). The top 10% hold 75% to 100%, so the share keeps rising beyond the 5% cutoff; 5% is a convention. (outputs/tables/hotspot_change_concentration.csv)
 - Averaged over the four land-based services, relative prevalence is highest in Latin America & Caribbean (1.9) and East Asia & Pacific (1.3); Sub-Saharan Africa is at 1.0; Europe & Central Asia, North America and MENA around 0.6.
 - Multi-service cells (darkest) are where a single intervention could address several declines.
 - Map: deck version of the paper's hotspot map, cropped to the land (no Antarctica), legend inside the frame; the paper's PNG has a stray line across the Arctic (to fix in the paper figure). Redrawn from the explorer data: 189,927 cells in at least one hotspot vs the paper's 189,932 (ties at the 5% cutoff; numbers-audit item).
@@ -1096,6 +1097,7 @@ Why do high-inequality countries, above all in Latin America, hold these hotspot
 - Global models without local calibration
 - 10 km cells: regional patterns, not sites
 - Two snapshots (next: more time points)
+- Ends in 2020: land cover now reaches 2022, but the models were not updated
 - 2023 population on 1992-2020 change
 
 :::

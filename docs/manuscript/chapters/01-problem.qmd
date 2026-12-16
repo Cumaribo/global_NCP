@@ -54,6 +54,11 @@ countries, biomes and income groups, and asks three linked questions:
 
 : {tbl-colwidths="[20,62,18]"}
 
+The case for looking at hotspots is how much of the decline they hold. The 5% of cells with the most
+adverse change in each service contain between 46% (sediment export) and 96% (coastal risk) of all the
+adverse change in that service, so a small share of land accounts for much of the decline, and
+conservation, restoration and monitoring can be targeted there.
+
 A fourth question, what drives the change, follows naturally. A first look compares the hotspots with
 intense land cover conversion over the same period (@sec-why). It shows that a cell-by-cell overlay
 cannot answer the question, and sets out what analysis could.

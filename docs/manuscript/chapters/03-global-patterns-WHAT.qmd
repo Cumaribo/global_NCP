@@ -130,7 +130,8 @@ It rose 6.9% globally and in every World Bank region, every income group and 13 
 is not simply good news.
 
 Pollination can rise because pollinator-dependent cropland expands next to remaining habitat, not
-because habitat improves. Grouping the 10 km cells by the share of their area that became cropland
+because habitat improves. Because the service counts production, it grows with the area under
+pollinator-dependent crops even where the habitat around each field shrinks. Grouping the 10 km cells by the share of their area that became cropland
 between 1992 and 2020 shows this (@fig-pollination-cropland). The more new cropland, the larger the
 average pollination gain and the deeper the loss of nature access. The gains are concentrated: on the
 native pixels, the most-improving 1% of the land holds 81% of all pollination gains. Flooded
@@ -208,10 +209,12 @@ similar numbers: 23,591 points rose and 21,111 fell by 1% or more.
 
 The panels show densely populated coasts. Risk mostly rose around New York and New Jersey, the Nile
 delta, Istanbul and the Sea of Marmara, and Manila Bay, and mostly fell in the Pearl River delta and
-the Gulf of Kutch. The panels were chosen by the population in 5° boxes where coastal risk rose or
+the Gulf of Kutch. By region the mean change is small because increases and decreases within a region
+largely offset each other (panel H): between +0.02% and +0.07% in six regions and −0.12% in South Asia,
+where it fell. The panels were chosen by the population in 5° boxes where coastal risk rose or
 fell by 1% or more, one rising coast per continent.
 
-![Change in coastal risk between 1992 and 2020. Points show where coastal risk changed by at least 1% (SPC); orange marks increases and teal decreases. Panels A–D show densely populated coasts where risk mostly increased, and E–F coasts where it mostly decreased.](../../../outputs/plots/maps/coastal_risk_change_zooms.png){#fig-coastal-risk width="100%"}
+![Change in coastal risk between 1992 and 2020. Points show where coastal risk changed by at least 1% (SPC); orange marks increases and teal decreases. (A) Global shoreline. Panels show densely populated coasts where risk mostly increased (B–E) and where it mostly decreased (F–G). (H) Mean change in coastal risk by World Bank region.](../../../outputs/plots/maps/coastal_risk_change_zooms_with_regions.png){#fig-coastal-risk width="100%"}
 
 ## Retention and reduction ratios
 
@@ -239,7 +242,7 @@ Their change by biome is shown for completeness.
 
 - **The 15°N to 18°N band:** it coincides with the largest grassland gain in the ESA CCI record along
   the belt, a change within natural cover. Whether it reflects re-greening or a reclassification in the
-  land cover record is open, as is whether climate inputs differ between the 1992 and 2020 runs.
+  land cover record is open, as is whether inputs other than land cover, such as climate, differ between the 1992 and 2020 runs.
 - **Global totals:** the global changes in @tbl-global-change were computed from the summed regional
   totals of the Path A base-year run (zonal statistics toolkit); they are not yet an output of the
   pipeline.

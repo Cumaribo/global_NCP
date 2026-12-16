@@ -49,11 +49,15 @@ flowchart TB
 
 ## Study period and grid
 
-The study period, 1992 to 2020, is the longest continuous record of the ESA Climate Change Initiative
-(CCI) land cover series, which drives the ecosystem service models. Results are summarized on the IUCN
-Area of Occupancy grid (Murray, 2017), an equal-area grid of 100 km² cells. Because every cell has the
-same area, a hotspot in the tropics is directly comparable with one at 60°N, which a latitude-longitude
-grid would not allow.
+The study period, 1992 to 2020, was the longest continuous record of the ESA Climate Change Initiative
+(CCI) land cover series when the ecosystem service models were run, and that series drives them. The
+record has since been extended to 2022; the models were not updated, so the analysis ends in 2020.
+Results are summarized on the IUCN Area of Occupancy grid (Murray, 2017), an equal-area grid of 100 km²
+cells. Because every cell has the same area, a hotspot in the tropics is directly comparable with one
+at 60°N, which a latitude-longitude grid would not allow. Each cell holds about 1,100 of the 300 m
+model pixels, so the grid summarizes the model output without adding detail the models lack, and it
+gives a common frame for socioeconomic layers that are coarser than the models. Other cell sizes were
+not tested.
 
 | | Cells |
 |---|---:|
@@ -84,9 +88,9 @@ ESA CCI land cover at 300 m:
 
 : The five services. {tbl-colwidths="[16,44,24,16]"}
 
-Services expressed as amounts (nitrogen and sediment export) were converted to per-hectare values
-before aggregation, so that values are comparable across latitudes in the geographic source rasters.
-The index-type services were kept in their native units.
+Nitrogen export, sediment export and pollination are amounts, so they were converted to per-hectare
+values before aggregation, which makes pixels and cells of different size comparable. Coastal risk and
+nature access are indices, not amounts, and were kept in their native units.
 
 Pollination needs a careful reading. It measures crop production supported by wild pollinators, not
 pollinator habitat. It can rise because pollinator-dependent cropland expands next to remaining
@@ -125,7 +129,9 @@ classification scheme; the change of processing chain between 2015 and 2016 is a
 classification differences between the two dates.
 
 The same maps, reclassified to nine classes, are used in @sec-why to compare ecosystem service
-hotspots with intense land cover conversion. That chapter describes the conversion metrics.
+hotspots with intense land cover conversion. That chapter describes the conversion metrics. The five conversion types (forest loss, cropland expansion,
+urban expansion, grassland loss and grassland gain) change the land cover that the service models take
+as input, so they are where a local land cover signal in the hotspots would be expected.
 
 ## Socioeconomic and boundary data
 
@@ -158,13 +164,13 @@ correspondence table from the NatCap TEEMs group (University of Minnesota).
 Change is measured in two ways, because the two questions it answers need different orders of
 aggregation.
 
-**Path A** compares each native pixel (300 m; 2 km for nature access) between 1992 and 2020 and then
+**Path A** answers how much each service changed in a region. It compares each native pixel (300 m; 2 km for nature access) between 1992 and 2020 and then
 sums the differences to regions, biomes, income groups and countries. Every gain and loss is counted
 before anything is averaged, so a region that lost a service in one place and gained it in another
 gets the correct net balance. Path A gives the global and regional trajectories in @sec-what, and the
 change maps and the shares of land with strong change.
 
-**Path B** first averages each service to the 10 km grid and then computes change per cell. Ranking
+**Path B** answers where change is most adverse and who lives there. It first averages each service to the 10 km grid and then computes change per cell. Ranking
 places against each other needs fixed, equal-area units, and the grid is where all services and
 socioeconomic layers are aligned. Path B gives the hotspots and everything built on them: @sec-where,
 @sec-who and @sec-why. Grid-cell values are means of the native pixels in each cell or, for coastal
@@ -203,6 +209,18 @@ For groups of cells or pixels, SPC is computed from the group's summed 1992 and 
 averaging per-cell SPC, which would weight every cell equally regardless of how much service it
 provides.
 
+SPC ranks cells in the same order as the conventional proportion of change,
+r = (S~2020~ − S~1992~) / S~1992~, wherever r is defined, because SPC = 200r / (2 + r) increases with r.
+Hotspots defined on either metric are therefore the same: the rank correlation is 1.0 for all five
+services, and selecting the same number of cells on r gives 99.9% to 100% overlap with the SPC
+hotspots. The proportion cannot be computed where the 1992 value is zero, which includes 85 nitrogen
+export and 66 sediment export hotspot cells (0.1% of their hotspots), and it has no upper bound: its
+largest value is 43,557 for nitrogen export and about 42 million for pollination, so a few cells with
+near-zero baselines dominate any map or mean built on it. SPC is therefore kept for ranking and for
+the values reported inside hotspots. Cells that go from no value in 1992 to a value in 2020 number 85
+for nitrogen export, 66 for sediment export, 7,985 for pollination and 4,753 for nature access, and
+cells that fall to no value number 48, 58, 10,338 and 10,529.
+
 ### Strong change
 
 The change maps describe where a pixel's SPC is 20% or more in either direction as strong change. This
@@ -219,14 +237,18 @@ values for nitrogen export, sediment export and coastal risk, the lowest for pol
 access. Cells with no change are never hotspots. 189,932 cells, 13.8% of the evaluated cells, are a
 hotspot for at least one service.
 
-A rank-based threshold makes hotspots comparable across services measured in different units.
-Because SPC is measured against each cell's own baseline, hotspots mark where a service changed most
+A rank-based threshold makes hotspots comparable across services measured in different units. The 5%
+level is a convention, not a break in the data. The hotspots hold 66% of the summed adverse change in
+nitrogen export, 46% in sediment export, 96% in coastal risk, 49% in pollination and 68% in nature
+access, measured in each service's units. The top 10% and top 20% of cells hold 75% to 100% and 97% to
+100%, so the share keeps rising beyond the cutoff. Because SPC is measured against each cell's own baseline, hotspots mark where a service changed most
 relative to what the cell provided in 1992, not where the largest amounts changed. The same rule
 applied in the other direction selects the most favourable change.
 
 ### Relative or absolute change
 
-Ranking by absolute change instead of SPC keeps about half of the hotspot cells of the land-based
+Ranking by absolute change instead of SPC (again the 5% of cells with the largest adverse change) keeps
+about half of the hotspot cells of the land-based
 services:
 
 | Service | Hotspots shared between the SPC and absolute-change sets |
@@ -311,12 +333,14 @@ counts and the two paths.
 
 - **Model runs:** which project produced the 1992 and 2020 InVEST rasters (the runs behind
   Chaplin-Kramer et al., 2019, an extension, or new runs), and is there a dataset citation besides
-  the InVEST User's Guide? Were climate inputs fixed or era-specific? Did every model use ESA CCI land
-  cover, coastal risk included?
+  the InVEST User's Guide? Which inputs besides land cover differ between 1992 and 2020 in each model
+  (climate, crops, population)? Did every model use ESA CCI land cover, coastal risk included? Which
+  input stops nitrogen and sediment export at 56°S and 60°N, and which pollination layer is final
+  (the paper's, with Monfreda crops in both years, or the newer fixed-crop layers)?
 - **Citations to confirm:** which version of the subnational Gini dataset (Zenodo v1, 1990-2021, or
   v3, 1990-2023) the layer comes from, the C3S land cover product, and the correspondence table.
-- **Background cells:** Methods describe the middle 5% of the change distribution; in practice these
-  are the cells with no change, and the wording may change after the co-author round.
+- **Background cells:** the paper describes them as cells with typical change for the same service, the middle 5%
+  of its change distribution; in practice these are mostly cells with no change.
 - **External check:** comparing hotspot locations with previously identified areas of ecosystem
   service or biodiversity decline has not been done systematically.
 :::
