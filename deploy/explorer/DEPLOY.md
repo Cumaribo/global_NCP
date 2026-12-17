@@ -85,7 +85,7 @@ Open `https://<domain>`, log in, and click through every tab (Change maps, Hotsp
 By sub-unit, Change in hotspots, About). If a page does not load: `docker compose logs -f app` and
 `docker compose logs -f caddy`.
 
-A hash that contains `$` characters is fine in `.env`. If Caddy rejects it, wrap the value in single quotes.
+The hash contains `$` characters: put it in single quotes in `.env` (`EXPLORER_PASSWORD_HASH='$2a$14$...'`).
 
 ## Part 9. Share it
 
