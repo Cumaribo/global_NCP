@@ -1,0 +1,14 @@
+{$EXPLORER_DOMAIN} {
+	basic_auth {
+		{$EXPLORER_USER} {$EXPLORER_PASSWORD_HASH}
+	}
+	handle_path /tiles/* {
+		root * /srv/tiles
+		file_server
+		header Cache-Control "public, max-age=86400"
+	}
+	handle {
+		# Shiny keeps a websocket open per visitor; Caddy proxies it without extra settings
+		reverse_proxy app:3838
+	}
+}

@@ -1,0 +1,24 @@
+# Explorer behind a password. Caddy gets the HTTPS certificate, asks for the password, serves the map
+# tiles straight from disk (about 1.6 million small files) and sends everything else to the Shiny app.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    volumes:
+      - /srv/explorer-data/data:/srv/explorer/data:ro
+      - /srv/explorer-data/outputs:/srv/explorer/outputs:ro
+    expose: ["3838"]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      EXPLORER_DOMAIN: ${EXPLORER_DOMAIN}
+      EXPLORER_USER: ${EXPLORER_USER}
+      EXPLORER_PASSWORD_HASH: ${EXPLORER_PASSWORD_HASH}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - /srv/explorer-data/data/processed/dashboard/tiles:/srv/tiles:ro
+      - caddy_data:/data
+volumes:
+  caddy_data:

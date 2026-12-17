@@ -26,8 +26,8 @@ adverse direction. The results are organised as four questions:
   income group and biome compared with its land area.
 - **Why**: how often hotspots coincide with land cover conversion (forest loss, cropland and urban
   expansion, grassland loss and gain), tested against a spatial null model.
-- **Who**: the socioeconomic profile of hotspot cells (population, GDP, HDI, income inequality, field
-  size) compared with background cells, and the people living in or connected to hotspots.
+- **Who**: the socioeconomic profile of hotspot cells (population, GDP, HDI, income
+  inequality) compared with background cells, and the people living in or connected to hotspots.
 
 Products built from this repository: the paper (`docs/manuscript/paper_draft_5service.qmd`), a
 longer Quarto book (`docs/manuscript/`) and an interactive explorer of the change and hotspot maps

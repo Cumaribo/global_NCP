@@ -245,7 +245,7 @@ A question regarding Path B is the comparability of variables aggregated via **s
 ## 5. Analytical Modules
 
 ### Socioeconomic Profiling (KS Tests)
-To characterise the socioeconomic context of hotspot cells, we compare distributions of five covariates (population, GDP, HDI, Gini coefficient, field size) inside hotspot cells against a background of typical stable conditions using two-sample Kolmogorov-Smirnov (KS) tests, complemented by Cliff's Delta (δ) effect sizes.
+To characterise the socioeconomic context of hotspot cells, we compare distributions of four covariates (population, GDP, HDI, Gini coefficient; field size was tested earlier and dropped because it was weak everywhere) inside hotspot cells against a background of typical stable conditions using two-sample Kolmogorov-Smirnov (KS) tests, complemented by Cliff's Delta (δ) effect sizes.
 
 **Why the median background?**
 Hotspot cells are compared against the *median 5%* of each service's change distribution (47.5th–52.5th percentile), not the full non-hotspot set. Reason: comparing against all 95% of non-hotspot cells would include cells at the opposite extreme (large service gains), which would confound the comparison. The median background represents typical, stable conditions — the right reference for "what's distinctive about acute decline?"

@@ -175,8 +175,14 @@ ui <- page_sidebar(
       "maps move together. Coastal risk is shown as the coastal points where it changed by 1% or more, on its own scale. The table below",
       "the maps is the change over all native pixels of the selected unit, as in the paper's",
       "change-by-unit figures.\n\n",
+      "Limits: the analysis ends in 2020 (land cover now reaches 2022, but the models were not updated).",
+      "Nitrogen and sediment export are modelled between 56\u00b0S and 60\u00b0N only, so cells outside that band have",
+      "no value for them. Pollination change is partly driven by cropland area, not only by habitat. Cells",
+      "are 10 km squares, so a different grid would group the same pixels differently.\n\n",
       "Not included yet: connected beneficiaries (downstream and travel-time reach). They exist only for",
-      "the global 5% decline hotspots and need a new beneficiary run for any other scenario.")))
+      "the global 5% decline hotspots and need a new beneficiary run for any other scenario.\n\n",
+      "Status: results of a paper in preparation, shared for review. Please do not circulate or cite them",
+      "before the paper and its data deposit are public.")))
   )
 )
 
