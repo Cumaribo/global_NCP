@@ -5,8 +5,8 @@ Plan: one small server for 2 to 3 months, then delete it (or hand it to WWF). Co
 roughly 10 to 20 euros for the size below (check the price on the order page; Hetzner changed prices in 2026).
 Billing is by the hour, so deleting the server stops the charge.
 
-What the app needs: about 9 GB of data (change tiles, grid, coastal points), about 450 MB of RAM per open
-visitor session, a domain name, and Docker.
+What the app needs: about 9 GB of data (change tiles, grid, coastal points), one R process of about 0.5 to 1 GB shared by all visitors (R handles one calculation at a time, so
+simultaneous users wait a few seconds), a domain name, and Docker.
 
 ## Part 1. Hetzner account (about 15 minutes, plus verification time)
 
@@ -36,8 +36,8 @@ any IPv4 and IPv6. No other inbound rules. Save.
 Project > Servers > Add server.
 - Location: Falkenstein, Nuremberg or Helsinki (Germany or Finland).
 - Image: Ubuntu 24.04.
-- Type: a shared vCPU **x86** plan with 8 GB RAM and at least 80 GB disk (the "Regular" / "Cost-optimized"
-  x86 plans; not the Arm "CAX" ones). 4 GB would start, but a few visitors at once need 8 GB.
+- Type: the cheapest shared vCPU **x86** plan with 4 GB RAM and at least 40 GB disk (not the Arm "CAX"
+  ones). 4 GB is enough for a handful of co-authors; 8 GB only makes simultaneous users faster.
 - Networking: public IPv4 on (needed). IPv6 optional.
 - SSH key: tick "mac". Firewall: tick "web". Backups: off (the data live on your Mac; a backup is 20% extra).
 - Name: ncp-explorer. Create. After a minute the console shows the server's IPv4 address.
