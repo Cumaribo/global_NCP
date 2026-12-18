@@ -12,6 +12,8 @@ Decline is **geographically concentrated**:
 - **Mangroves** (roughly 4.5 times more hotspot area than their global extent would predict) and **Tropical & Subtropical Moist Broadleaf Forest** (roughly 2 times, the next-highest biome) show rapid service decline
 - **Specific countries** (e.g., South Korea, Malaysia, Guatemala, Jamaica) show markedly higher hotspot concentrations than expected by chance — exact current per-country ratios not yet re-verified against the reverted dataset, see `archive/docs/pipeline_reference.md`.
 
+- **A small share of land holds much of the adverse change**: the 5% of cells that are hotspots for a service hold 46% (sediment export), 49% (pollination), 66% (nitrogen export), 68% (nature access) and 96% (coastal risk) of that service's adverse change, summed in the service's own units. The top 10% hold 75% to 100%, so the share keeps rising beyond the 5% cutoff and 5% is a convention (`outputs/tables/hotspot_change_concentration.csv`).
+
 **Actionable implication**: Geographic prioritization is critical. Conservation resources allocated to hotspot regions yield highest impact.
 
 ![Global Compound Risk: Areas experiencing multiple overlapping ecosystem service declines.](../../../outputs/plots/maps/global_hotspot_count_heatmap_cap4_pct.png){#fig-conclusions-hotness width=100%}

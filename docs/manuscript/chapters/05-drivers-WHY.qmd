@@ -59,6 +59,10 @@ Before examining co-occurrence with ecosystem service hotspots, the maps below e
 
 ![Same top-5% conversion hotspots as above, simplified to three categories: Forest Loss (green), Agricultural Expansion (orange), and Multiple Overlapping Drivers (purple). Cells with co-occurring drivers concentrate in transition zones where deforestation and agriculture advance simultaneously.](../../../outputs/plots/maps/global_lcc_driver_hotspots_map.png){width=100%}
 
+### Paper version (Figure 12A)
+
+![Cells in the top 5% of conversion for each of the five types (forest loss, cropland expansion, urban expansion, grassland loss, grassland gain), redrawn from the current grid for the paper's Supplement (Figure 12, panel A). A cell in the top 5% for more than one type is shown as multiple types. Panel B of the paper figure is the heat map of overlap shares further down this chapter.](../../../outputs/plots/maps/lcc_conversion_hotspots_paper.png){width=100%}
+
 :::
 
 Both ES hotspots and land cover conversion hotspots are defined using the same threshold — the top 5% of their respective distributions within the same 10km equal-area grid. Because five distinct drivers (Forest Loss, Cropland Expansion, Urban Expansion, Grassland Loss, Grassland Gain) each contribute a 5% tail, and those tails substantially overlap each other in space (forest clearing and cropland expansion, for instance, concentrate on the same deforestation frontiers), their **union covers 9.0% of the global grid — not 5%**. This union, not any single driver's 5% tail, is the correct chance baseline against which to judge co-occurrence with ES hotspots.
@@ -109,6 +113,14 @@ Two mechanisms could generate large attribution gaps without requiring detectabl
 2. **Climate forcing**: Independent of land-use change, multi-decadal shifts in rainfall intensity and erosivity propagate through the InVEST routing architecture and shift modeled service outputs into extreme percentiles without a corresponding categorical land transition.
 
 Disentangling these hypotheses rigorously would require controlled factorial experiments—holding climate inputs constant while varying land cover, or vice versa—that are beyond the scope of the current analysis. The policy implication nonetheless holds: conservation strategies focused exclusively on preventing categorical deforestation may be insufficient if functional decline is occurring in areas that appear structurally intact by satellite observation.
+
+### How the comparison works, in plain steps
+
+*Nine classes.* The ESA CCI legend has 37 classes, which allow more than a thousand possible conversions between them, too many to summarize and interpret. For this analysis only, we grouped them into nine (cropland, forest, grassland and shrubland, sparse vegetation, flooded vegetation, urban, bare areas, water, and snow and ice). The grouping does not enter the service models, but it hides differences within a class, such as between forest types.
+
+*Five conversion types.* For each 100 km² cell we computed the share of its area that changed between 1992 and 2020 for forest loss, cropland expansion, urban expansion, grassland loss and grassland gain. These conversions change the land cover that the service models take as input, so they are where a local land cover signal in the hotspots would be expected. For each type, the 5% of cells with the most conversion were marked as conversion hotspots and compared with the ecosystem service hotspots.
+
+*Random placement.* Hotspots and conversion are both concentrated in some regions, so they would overlap there even if they were unrelated. To tell the two apart, we moved each service's hotspot cells at random, but only within blocks of land, kept the number of hotspot cells and conversion cells in each block, and counted the overlap again. Repeating this with blocks of decreasing size shows how much of the overlap comes from shared geography at each scale. The overlap that remains above it is co-occurrence in the same cells. These comparisons show co-occurrence, not causal attribution.
 
 ### Driver Overlap Statistics
 

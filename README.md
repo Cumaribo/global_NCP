@@ -31,7 +31,7 @@ adverse direction. The results are organised as four questions:
 
 Products built from this repository: the paper (`docs/manuscript/paper_draft_5service.qmd`), a
 longer Quarto book (`docs/manuscript/`) and an interactive explorer of the change and hotspot maps
-(`scripts/dashboard/`).
+(`scripts/dashboard/`; hosting in `deploy/explorer/`). The paper is in preparation: the shared draft is the master version, and the paper source in `docs/manuscript/` follows it.
 
 ## How the analysis is built
 
@@ -103,6 +103,7 @@ cover change, native-pixel change) is covered in [`docs/runbook.md`](docs/runboo
 | `scripts/` | Figure and table scripts (`mapping/`), the explorer (`dashboard/`), data utilities |
 | `Python_scripts/` | Zonal extraction and raster helpers |
 | `analysis_configs/` | Configurations for the zonal extraction |
+| `deploy/` | Container files and step-by-step instructions to host the explorer on a server behind a password (`deploy/explorer/DEPLOY.md`) |
 | `docs/` | Methods, runbook, data dictionaries, the paper and book (`manuscript/`), presentations |
 | `outputs/` | Figures and tables read by the paper and book |
 | `archive/` | Superseded code and documents, kept for reference |
